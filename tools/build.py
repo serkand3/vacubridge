@@ -212,17 +212,21 @@ def page(L):
     for key, bed in (("mete", "3015"), ("umay", "4020"), ("kayra", "6020")):
         m = t["models"][key]
         rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], m["spec"]))
-        cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-{'photo' if key == 'umay' else 'front'}.webp" width="1600" height="{1062 if key == 'umay' else 1143}" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
+        cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
 <div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{bed}">{e(t['quote_for'])} {e(m['name'].split(' ')[1])}</a></div></article>'''
     c = t["custom"]
     rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], c["spec"]))
-    cards += f'''<article class="card custom" id="custom"><div class="img"><img src="{pre}img/vacubridge-custom-front.webp" width="1600" height="1143" loading="lazy" alt="{e(c['alt'])}"></div>
+    cards += f'''<article class="card custom" id="custom"><div class="img"><img src="{pre}img/vacubridge-custom-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(c['alt'])}"></div>
 <div class="body"><span class="tag">{e(c['tag'])}</span><h3>{e(c['name'])}</h3><p>{e(c['p'])}</p><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{e(t['f']['custom'])}">{e(c['btn'])}</a></div></article>'''
     why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"])
-    psrc = f"{pre}img/vacubridge-umay-photo.webp"
-    gal = f'<button type="button" data-full="{psrc}"><figure style="margin:0"><img src="{psrc}" width="1600" height="1062" loading="lazy" alt="{e(t["models"]["umay"]["name"])} – {e(t["views"]["photo"])}"><figcaption>Umay 4020 – {e(t["views"]["photo"])}</figcaption></figure></button>'
+    gal = ""
+    for key in ("mete", "umay", "kayra"):
+        psrc = f"{pre}img/vacubridge-{key}-photo.webp"; nm = t["models"][key]["name"]
+        gal += f'<button type="button" data-full="{psrc}"><figure style="margin:0"><img src="{psrc}" width="1600" height="1062" loading="lazy" alt="{e(nm)} – {e(t["views"]["photo"])}"><figcaption>{e(nm.replace("VacuBridge ", ""))} – {e(t["views"]["photo"])}</figcaption></figure></button>'
+    psrc = f"{pre}img/vacubridge-custom-photo.webp"
+    gal += f'<button type="button" data-full="{psrc}"><figure style="margin:0"><img src="{psrc}" width="1600" height="1062" loading="lazy" alt="{e(t["custom"]["name"])} – {e(t["views"]["photo"])}"><figcaption>{e(t["custom"]["name"].replace("VacuBridge ", ""))} – {e(t["views"]["photo"])}</figcaption></figure></button>'
     for key in ("mete", "umay", "kayra"):
         nm = t["models"][key]["name"]
         for v in IMG[key]:
