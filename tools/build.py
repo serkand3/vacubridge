@@ -56,8 +56,8 @@ T = {
           ("Bolted, rigid frame", "A steel portal frame fixed to the floor, sized to your bed and your hall."),
           ("One operator", "A single person can load a full-size sheet from the pendant.")],
   "gal_h": "Gallery",
-  "gal_note": "Design illustrations. The blue wireframe shows the laser's shuttle table for reference; it is part of the laser machine and is not included.",
-  "views": {"front": "front view", "low": "low view", "top": "top view", "rear": "rear view"},
+  "gal_note": "Product visualisations. The laser cutting machine and its shuttle table (shown in the workshop image and as a blue wireframe in the drawings) are for reference only and are not included.",
+  "views": {"photo": "in the workshop", "front": "front view", "low": "low view", "top": "top view", "rear": "rear view"},
   "faq_h": "Frequently asked questions",
   "faq": [("Will it work with my laser?", "VacuBridge is designed to stand over the shuttle (exchange) table of fiber laser cutting machines with 3015, 4020 or 6020 beds. Send us your laser brand, model and a photo of the table area, and we will confirm the fit."),
           ("Is the shuttle table included?", "No. The shuttle table belongs to your laser machine. In our illustrations it is drawn as a blue wireframe for reference only."),
@@ -69,7 +69,7 @@ T = {
   "f": {"name": "Name", "company": "Company", "email": "Email", "phone": "Phone (optional)", "laser": "Laser brand and model", "bed": "Laser bed size", "msg": "Message (sheet thickness, weight, questions)", "send": "Send request", "other": "Other / not sure", "custom": "Custom design"},
   "f_note": "The button opens your email app with your request filled in. You can also write to us directly at",
   "subject": "VacuBridge quote request",
-  "footer": "Design illustrations; laser shuttle table not included. Specifications are preliminary and may change.",
+  "footer": "Product visualisations; laser machine and shuttle table not included. Specifications are preliminary and may change.",
   "lightbox_close": "Close",
 },
 "tr": {
@@ -116,8 +116,8 @@ T = {
           ("Cıvatalı, rijit şase", "Zemine sabitlenen çelik portal şase, tablanıza ve holünüze göre boyutlandırılır."),
           ("Tek operatör", "Tam boy bir sacı tek kişi el kumandasından yükleyebilir.")],
   "gal_h": "Galeri",
-  "gal_note": "Tasarım görselleridir. Mavi tel kafes, referans için lazerin mekik tablasını gösterir; tabla lazer makinesine aittir ve teslimata dahil değildir.",
-  "views": {"front": "ön görünüş", "low": "alt açı", "top": "üst görünüş", "rear": "arka görünüş"},
+  "gal_note": "Ürün görselleridir. Lazer kesim makinesi ve mekik tablası (atölye görselinde ve çizimlerde mavi tel kafes olarak gösterilen) yalnızca referans içindir ve teslimata dahil değildir.",
+  "views": {"photo": "atölyede", "front": "ön görünüş", "low": "alt açı", "top": "üst görünüş", "rear": "arka görünüş"},
   "faq_h": "Sıkça sorulan sorular",
   "faq": [("Lazerimle çalışır mı?", "VacuBridge, 3015, 4020 veya 6020 tablalı fiber lazer kesim makinelerinin mekik (değiştirme) tablasının üzerinde durmak üzere tasarlanmıştır. Lazerinizin markasını, modelini ve tabla alanının bir fotoğrafını gönderin, uyumu teyit edelim."),
           ("Mekik tablası dahil mi?", "Hayır. Mekik tablası lazer makinenize aittir. Görsellerimizde yalnızca referans için mavi tel kafes olarak çizilmiştir."),
@@ -129,7 +129,7 @@ T = {
   "f": {"name": "Ad soyad", "company": "Firma", "email": "E-posta", "phone": "Telefon (isteğe bağlı)", "laser": "Lazer markası ve modeli", "bed": "Lazer tabla ölçüsü", "msg": "Mesaj (sac kalınlığı, ağırlık, sorularınız)", "send": "Talebi gönder", "other": "Diğer / emin değilim", "custom": "Özel tasarım"},
   "f_note": "Düğme, talebiniz doldurulmuş olarak e-posta uygulamanızı açar. Bize doğrudan şu adresten de yazabilirsiniz:",
   "subject": "VacuBridge teklif talebi",
-  "footer": "Tasarım görselleridir; lazer mekik tablası dahil değildir. Teknik özellikler ön bilgidir ve değişebilir.",
+  "footer": "Ürün görselleridir; lazer makinesi ve mekik tablası dahil değildir. Teknik özellikler ön bilgidir ve değişebilir.",
   "lightbox_close": "Kapat",
 },
 }
@@ -212,7 +212,7 @@ def page(L):
     for key, bed in (("mete", "3015"), ("umay", "4020"), ("kayra", "6020")):
         m = t["models"][key]
         rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], m["spec"]))
-        cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-front.webp" width="1600" height="1143" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
+        cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-{'photo' if key == 'umay' else 'front'}.webp" width="1600" height="{1062 if key == 'umay' else 1143}" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
 <div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{bed}">{e(t['quote_for'])} {e(m['name'].split(' ')[1])}</a></div></article>'''
     c = t["custom"]
@@ -221,7 +221,8 @@ def page(L):
 <div class="body"><span class="tag">{e(c['tag'])}</span><h3>{e(c['name'])}</h3><p>{e(c['p'])}</p><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{e(t['f']['custom'])}">{e(c['btn'])}</a></div></article>'''
     why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"])
-    gal = ""
+    psrc = f"{pre}img/vacubridge-umay-photo.webp"
+    gal = f'<button type="button" data-full="{psrc}"><figure style="margin:0"><img src="{psrc}" width="1600" height="1062" loading="lazy" alt="{e(t["models"]["umay"]["name"])} – {e(t["views"]["photo"])}"><figcaption>Umay 4020 – {e(t["views"]["photo"])}</figcaption></figure></button>'
     for key in ("mete", "umay", "kayra"):
         nm = t["models"][key]["name"]
         for v in IMG[key]:
@@ -243,10 +244,10 @@ def page(L):
 <link rel="canonical" href="{SITE}{p}">
 <link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="tr" href="{SITE}/tr/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
-<meta property="og:url" content="{SITE}{p}"><meta property="og:image" content="{SITE}/img/vacubridge-umay-low.webp"><meta property="og:locale" content="{'en_US' if L=='en' else 'tr_TR'}">
+<meta property="og:url" content="{SITE}{p}"><meta property="og:image" content="{SITE}/img/vacubridge-umay-photo.webp"><meta property="og:locale" content="{'en_US' if L=='en' else 'tr_TR'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
-<link rel="preload" as="image" href="{pre}img/vacubridge-umay-low.webp">
+<link rel="preload" as="image" href="{pre}img/vacubridge-umay-photo.webp">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
@@ -261,7 +262,7 @@ def page(L):
 <section class="hero" style="padding:0"><div class="wrap">
 <div><span class="kicker">{e(t['hero_kicker'])}</span><h1>{e(t['h1'])}</h1><p>{e(t['hero_p'])}</p>
 <div class="ctas"><a class="btn" href="#contact">{e(t['cta'])}</a><a class="btn ghost" href="#models">{e(t['see_models'])}</a></div></div>
-<div class="hero-img"><img src="{pre}img/vacubridge-umay-low.webp" width="1600" height="1143" alt="{e(t['models']['umay']['name'])} – {e(t['views']['low'])}" fetchpriority="high"></div>
+<div class="hero-img"><img src="{pre}img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="{e(t['models']['umay']['name'])} – {e(t['views']['photo'])}" fetchpriority="high"></div>
 </div></section>
 <div class="stats"><div class="wrap">{stats}</div></div>
 <section id="how" class="alt"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="steps" style="margin-top:28px">{steps}</div></div></section>
