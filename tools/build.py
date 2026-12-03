@@ -142,7 +142,7 @@ CSS = r"""
 img{max-width:100%;height:auto;display:block}a{color:var(--navy)}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--gray2)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--navy)}.brand b{color:#c79f00}.logo-mark{width:34px;height:28px}
+.brand{display:flex;align-items:center;text-decoration:none}.brand img{height:35px;width:auto}@media(max-width:400px){.brand img{height:28px}}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}nav a:hover{color:var(--navy)}
 .right{display:flex;align-items:center;gap:12px}.lang{font-weight:700;font-size:.85rem;text-decoration:none;border:1.5px solid var(--gray2);border-radius:8px;padding:5px 9px;color:var(--ink)}.lang span{color:var(--muted);font-weight:500}
 .btn{display:inline-block;background:var(--yellow);color:var(--navy2);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:1rem}.btn:hover{filter:brightness(.95)}
@@ -245,14 +245,14 @@ def page(L):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{SITE}{p}"><meta property="og:image" content="{SITE}/img/vacubridge-umay-low.webp"><meta property="og:locale" content="{'en_US' if L=='en' else 'tr_TR'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 <link rel="preload" as="image" href="{pre}img/vacubridge-umay-low.webp">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="./">{LOGO}<span>Vacu<b>Bridge</b></span></a>
+<a class="brand" href="./"><img src="{pre}logo.svg" width="242" height="35" alt="VacuBridge"></a>
 <nav aria-label="Main"><ul>{nav}</ul></nav>
 <div class="right"><a class="lang" href="{t['other']}" hreflang="{other['lang']}" lang="{other['lang']}">{t['this_label']} <span>/ {t['other_label']}</span></a>
 <a class="btn small" href="#contact">{e(t['cta'])}</a><button class="menu-t" aria-label="Menu">☰</button></div>
@@ -290,7 +290,12 @@ def page(L):
 os.makedirs(f"{OUT}/tr", exist_ok=True)
 open(f"{OUT}/index.html", "w").write(page("en"))
 open(f"{OUT}/tr/index.html", "w").write(page("tr"))
-open(f"{OUT}/favicon.svg", "w").write(LOGO.replace('class="logo-mark" ', 'xmlns="http://www.w3.org/2000/svg" '))
+import shutil, subprocess
+L = "/home/claude/logo/out"
+_l = open(f"{L}/VacuBridge-logo-horizontal.svg").read().replace('viewBox="0 0 744 168" width="744" height="168"', 'viewBox="26 34 692 100" width="692" height="100"')
+open(f"{OUT}/logo.svg", "w").write(_l)
+shutil.copy(f"{L}/VacuBridge-app-icon.svg", f"{OUT}/favicon.svg")
+subprocess.run(["rsvg-convert", "-w", "180", f"{L}/VacuBridge-app-icon.svg", "-o", f"{OUT}/apple-touch-icon.png"], check=True)
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
