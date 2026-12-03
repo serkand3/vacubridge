@@ -1,0 +1,301 @@
+"""Builds the static VacuBridge site (EN at /, TR at /tr/) into ./site"""
+import os, json, html
+
+SITE = "https://vacubridge.com"
+EMAIL = "info@vacubridge.com"
+OUT = "site"
+
+IMG = {
+    "mete": ["front", "low", "top", "rear"],
+    "umay": ["front", "low", "top", "rear"],
+    "kayra": ["front", "low", "top", "rear"],
+}
+
+T = {
+"en": {
+  "lang": "en", "path": "/", "other": "tr/", "other_label": "TR", "this_label": "EN",
+  "title": "VacuBridge | Vacuum Gantry Sheet Loaders for Fiber Laser Cutting Machines",
+  "desc": "VacuBridge vacuum gantry loaders lift sheet metal onto your fiber laser shuttle table. Models: Mete for 3015 (3 x 1.5 m), Umay for 4020 (4 x 2 m) and Kayra for 6020 (6 x 2 m) beds.",
+  "nav": ["Models", "How it works", "Gallery", "FAQ", "Contact"],
+  "cta": "Request a quote",
+  "hero_kicker": "Vacuum gantry sheet loaders",
+  "h1": "Load heavy sheets onto your laser in one move, with one operator",
+  "hero_p": "VacuBridge is a vacuum gantry that stands over your fiber laser's shuttle table. It picks the top sheet from the stack with vacuum cups and lowers it straight onto the table: no crane hooks, no forklift juggling, no lifting by hand.",
+  "see_models": "See the models",
+  "stats": [("3015, 4020, 6020", "laser bed sizes"), ("up to 2,000 kg", "sheet weight"), ("1–20 mm", "sheet thickness"), ("1 operator", "to load a sheet")],
+  "how_h": "How it works",
+  "how": [("Place the stack", "Put the sheet stack in the loading zone under the gantry with a forklift or crane."),
+          ("Pick", "The vacuum cups come down onto the top sheet and grip it. A gauge and alarm show the vacuum level."),
+          ("Lift and position", "The gantry lifts the sheet clear of the stack and holds it over the shuttle table."),
+          ("Lower and cut", "The sheet is lowered onto the table and released. The table goes into the laser and cutting starts.")],
+  "models_h": "Three standard models, or a custom design",
+  "models_p": "All standard models share the same frame design, vacuum system and controls. Choose the one that matches your laser's shuttle table, or ask us for a custom design.",
+  "spec_labels": ["Laser bed", "Max. sheet size", "Max. sheet weight", "Sheet thickness", "Vacuum cups", "Lifting", "Control", "Power supply", "Approx. footprint (L × W × H)"],
+  "models": {
+    "mete": {"name": "VacuBridge Mete 3015", "tag": "For 3 × 1.5 m laser beds",
+              "p": "The compact model for 3015 fiber lasers and smaller workshops. Quick, simple sheet loading in a small footprint.",
+              "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "800 kg", "1–20 mm", "4", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 3.0 × 2.9 × 3.4 m"]},
+    "umay": {"name": "VacuBridge Umay 4020", "tag": "For 4 × 2 m laser beds",
+              "p": "The everyday workhorse for the most popular large-format fiber lasers. Also handles 3 × 1.5 m sheets.",
+              "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "1,300 kg", "1–20 mm", "6", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 3.8 × 3.5 × 3.4 m"]},
+    "kayra": {"name": "VacuBridge Kayra 6020", "tag": "For 6 × 2 m laser beds",
+              "p": "The long-format model for 6-metre lasers and heavy plate. Also handles 4 × 2 m sheets.",
+              "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "2,000 kg", "1–20 mm", "8", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 5.2 × 3.5 × 3.4 m"]},
+  },
+  "custom": {"name": "VacuBridge Custom", "tag": "Built to your laser and hall",
+             "p": "Another bed size, a heavier load or a tight hall? We design the gantry around your laser and your sheets.",
+             "spec": ["Any size, e.g. 6025, 8025, 12025", "To your requirement", "To your requirement", "To your requirement", "Sized to your sheets", "Electric hoist with guide rods", "Hand pendant or to your spec", "To your site supply", "Designed for your hall"],
+             "btn": "Request a custom design", "alt": "VacuBridge custom design – illustration of a long-format gantry"},
+  "quote_for": "Request a quote for",
+  "spec_note": "Specifications are preliminary and may change with final design. Other bed sizes on request.",
+  "why_h": "Why VacuBridge",
+  "why": [("Safer loading", "Heavy and sharp-edged sheets stay on the vacuum cups, not in your operators' hands."),
+          ("Less idle laser time", "Load the next sheet quickly so the laser spends more of the shift cutting."),
+          ("Works beside your laser", "Built to stand over a standard shuttle table, with its own controls."),
+          ("Gentle on surfaces", "Rubber vacuum cups help protect stainless steel and aluminium surfaces."),
+          ("Bolted, rigid frame", "A steel portal frame fixed to the floor, sized to your bed and your hall."),
+          ("One operator", "A single person can load a full-size sheet from the pendant.")],
+  "gal_h": "Gallery",
+  "gal_note": "Design illustrations. The blue wireframe shows the laser's shuttle table for reference; it is part of the laser machine and is not included.",
+  "views": {"front": "front view", "low": "low view", "top": "top view", "rear": "rear view"},
+  "faq_h": "Frequently asked questions",
+  "faq": [("Will it work with my laser?", "VacuBridge is designed to stand over the shuttle (exchange) table of fiber laser cutting machines with 3015, 4020 or 6020 beds. Send us your laser brand, model and a photo of the table area, and we will confirm the fit."),
+          ("Is the shuttle table included?", "No. The shuttle table belongs to your laser machine. In our illustrations it is drawn as a blue wireframe for reference only."),
+          ("Which sheet sizes can it handle?", "Mete 3015 handles sheets up to 3000 × 1500 mm, Umay 4020 up to 4000 × 2000 mm and Kayra 6020 up to 6000 × 2000 mm. Each also handles smaller standard sheets."),
+          ("Can you build a custom size?", "Yes. Other bed sizes, heights and capacities are available on request. Tell us what you need in the quote form."),
+          ("How do I get a price and delivery time?", "Use the quote form below. Price and delivery time depend on the model, options and installation site, and are confirmed in your written quote.")],
+  "contact_h": "Request a quote",
+  "contact_p": "Tell us about your laser and your sheets. We will get back to you with a quote.",
+  "f": {"name": "Name", "company": "Company", "email": "Email", "phone": "Phone (optional)", "laser": "Laser brand and model", "bed": "Laser bed size", "msg": "Message (sheet thickness, weight, questions)", "send": "Send request", "other": "Other / not sure", "custom": "Custom design"},
+  "f_note": "The button opens your email app with your request filled in. You can also write to us directly at",
+  "subject": "VacuBridge quote request",
+  "footer": "Design illustrations; laser shuttle table not included. Specifications are preliminary and may change.",
+  "lightbox_close": "Close",
+},
+"tr": {
+  "lang": "tr", "path": "/tr/", "other": "../", "other_label": "EN", "this_label": "TR",
+  "title": "VacuBridge | Fiber Lazer Kesim Makineleri için Vakumlu Portal Sac Yükleyiciler",
+  "desc": "VacuBridge vakumlu portal yükleyiciler sacı fiber lazerinizin mekik tablasına yerleştirir. Modeller: 3015 (3 x 1,5 m) tablalar için Mete, 4020 (4 x 2 m) için Umay, 6020 (6 x 2 m) için Kayra.",
+  "nav": ["Modeller", "Nasıl çalışır", "Galeri", "SSS", "İletişim"],
+  "cta": "Teklif isteyin",
+  "hero_kicker": "Vakumlu portal sac yükleyiciler",
+  "h1": "Ağır sacları lazerinize tek hareketle, tek operatörle yükleyin",
+  "hero_p": "VacuBridge, fiber lazerinizin mekik tablasının üzerinde duran vakumlu bir portaldır. Vakum vantuzlarıyla yığındaki en üstteki sacı alır ve doğrudan tablaya indirir: vinç kancası yok, forkliftle uğraş yok, elle kaldırma yok.",
+  "see_models": "Modelleri inceleyin",
+  "stats": [("3015, 4020, 6020", "lazer tabla ölçüleri"), ("2.000 kg'a kadar", "sac ağırlığı"), ("1–20 mm", "sac kalınlığı"), ("1 operatör", "ile sac yükleme")],
+  "how_h": "Nasıl çalışır",
+  "how": [("Yığını yerleştirin", "Sac yığınını forklift veya vinçle portalın altındaki yükleme alanına koyun."),
+          ("Alın", "Vakum vantuzları en üstteki sacın üzerine iner ve sacı tutar. Vakum seviyesi gösterge ve alarmla izlenir."),
+          ("Kaldırın ve konumlayın", "Portal sacı yığından kaldırır ve mekik tablasının üzerinde tutar."),
+          ("İndirin ve kesin", "Sac tablaya indirilir ve bırakılır. Tabla lazerin içine girer ve kesim başlar.")],
+  "models_h": "Üç standart model veya özel tasarım",
+  "models_p": "Tüm standart modeller aynı şase tasarımını, vakum sistemini ve kumandayı kullanır. Lazerinizin mekik tablasına uyan modeli seçin veya bizden özel tasarım isteyin.",
+  "spec_labels": ["Lazer tablası", "Maks. sac ölçüsü", "Maks. sac ağırlığı", "Sac kalınlığı", "Vakum vantuzu", "Kaldırma", "Kumanda", "Besleme", "Yaklaşık ölçüler (U × G × Y)"],
+  "models": {
+    "mete": {"name": "VacuBridge Mete 3015", "tag": "3 × 1,5 m lazer tablaları için",
+              "p": "3015 fiber lazerler ve küçük atölyeler için kompakt model. Küçük bir alanda hızlı ve basit sac yükleme.",
+              "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "800 kg", "1–20 mm", "4", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 3,0 × 2,9 × 3,4 m"]},
+    "umay": {"name": "VacuBridge Umay 4020", "tag": "4 × 2 m lazer tablaları için",
+              "p": "En yaygın büyük formatlı fiber lazerler için günlük iş makinesi. 3 × 1,5 m sacları da taşır.",
+              "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "1.300 kg", "1–20 mm", "6", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 3,8 × 3,5 × 3,4 m"]},
+    "kayra": {"name": "VacuBridge Kayra 6020", "tag": "6 × 2 m lazer tablaları için",
+              "p": "6 metrelik lazerler ve ağır plakalar için uzun format model. 4 × 2 m sacları da taşır.",
+              "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "2.000 kg", "1–20 mm", "8", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 5,2 × 3,5 × 3,4 m"]},
+  },
+  "custom": {"name": "VacuBridge Özel Tasarım", "tag": "Lazerinize ve holünüze göre",
+             "p": "Farklı bir tabla ölçüsü, daha ağır yük veya dar bir hol mü? Portalı lazerinize ve saclarınıza göre tasarlıyoruz.",
+             "spec": ["Her ölçü, ör. 6025, 8025, 12025", "İhtiyacınıza göre", "İhtiyacınıza göre", "İhtiyacınıza göre", "Saclarınıza göre", "Kılavuz milli elektrikli vinç", "El kumandası veya isteğinize göre", "Tesisinizin beslemesine göre", "Holünüze göre tasarlanır"],
+             "btn": "Özel tasarım teklifi isteyin", "alt": "VacuBridge özel tasarım – uzun format portal görseli"},
+  "quote_for": "Teklif isteyin:",
+  "spec_note": "Teknik özellikler ön bilgidir ve nihai tasarımla değişebilir. Diğer tabla ölçüleri talep üzerine yapılır.",
+  "why_h": "Neden VacuBridge",
+  "why": [("Daha güvenli yükleme", "Ağır ve keskin kenarlı saclar operatörün elinde değil, vakum vantuzlarında taşınır."),
+          ("Lazer daha az bekler", "Sonraki sacı hızla yükleyin, lazer vardiyanın daha büyük kısmında kessin."),
+          ("Lazerinizin yanında çalışır", "Standart bir mekik tablasının üzerinde durmak üzere, kendi kumandasıyla tasarlandı."),
+          ("Yüzeyi korur", "Kauçuk vakum vantuzları paslanmaz çelik ve alüminyum yüzeylerin korunmasına yardımcı olur."),
+          ("Cıvatalı, rijit şase", "Zemine sabitlenen çelik portal şase, tablanıza ve holünüze göre boyutlandırılır."),
+          ("Tek operatör", "Tam boy bir sacı tek kişi el kumandasından yükleyebilir.")],
+  "gal_h": "Galeri",
+  "gal_note": "Tasarım görselleridir. Mavi tel kafes, referans için lazerin mekik tablasını gösterir; tabla lazer makinesine aittir ve teslimata dahil değildir.",
+  "views": {"front": "ön görünüş", "low": "alt açı", "top": "üst görünüş", "rear": "arka görünüş"},
+  "faq_h": "Sıkça sorulan sorular",
+  "faq": [("Lazerimle çalışır mı?", "VacuBridge, 3015, 4020 veya 6020 tablalı fiber lazer kesim makinelerinin mekik (değiştirme) tablasının üzerinde durmak üzere tasarlanmıştır. Lazerinizin markasını, modelini ve tabla alanının bir fotoğrafını gönderin, uyumu teyit edelim."),
+          ("Mekik tablası dahil mi?", "Hayır. Mekik tablası lazer makinenize aittir. Görsellerimizde yalnızca referans için mavi tel kafes olarak çizilmiştir."),
+          ("Hangi sac ölçülerini taşır?", "Mete 3015, 3000 × 1500 mm'ye kadar; Umay 4020, 4000 × 2000 mm'ye kadar; Kayra 6020, 6000 × 2000 mm'ye kadar sacları taşır. Her model daha küçük standart sacları da taşır."),
+          ("Özel ölçüde yapabilir misiniz?", "Evet. Diğer tabla ölçüleri, yükseklikler ve kapasiteler talep üzerine yapılır. İhtiyacınızı teklif formunda belirtin."),
+          ("Fiyat ve teslim süresini nasıl öğrenirim?", "Aşağıdaki teklif formunu kullanın. Fiyat ve teslim süresi modele, seçeneklere ve kurulum yerine bağlıdır ve yazılı teklifinizde teyit edilir.")],
+  "contact_h": "Teklif isteyin",
+  "contact_p": "Bize lazerinizi ve saclarınızı anlatın, size teklifle dönelim.",
+  "f": {"name": "Ad soyad", "company": "Firma", "email": "E-posta", "phone": "Telefon (isteğe bağlı)", "laser": "Lazer markası ve modeli", "bed": "Lazer tabla ölçüsü", "msg": "Mesaj (sac kalınlığı, ağırlık, sorularınız)", "send": "Talebi gönder", "other": "Diğer / emin değilim", "custom": "Özel tasarım"},
+  "f_note": "Düğme, talebiniz doldurulmuş olarak e-posta uygulamanızı açar. Bize doğrudan şu adresten de yazabilirsiniz:",
+  "subject": "VacuBridge teklif talebi",
+  "footer": "Tasarım görselleridir; lazer mekik tablası dahil değildir. Teknik özellikler ön bilgidir ve değişebilir.",
+  "lightbox_close": "Kapat",
+},
+}
+
+LOGO = '''<svg class="logo-mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M3 30V6h34v24" fill="none" stroke="#7f8790" stroke-width="4"/><rect x="11" y="12" width="18" height="8" fill="#1c2d55"/><rect x="11" y="18" width="18" height="2" fill="#f5c400"/><path d="M14 20v4M20 20v4M26 20v4" stroke="#1c2d55" stroke-width="2"/></svg>'''
+
+CSS = r"""
+:root{--navy:#1c2d55;--navy2:#13203f;--gray:#7f8790;--gray2:#e9ecef;--ink:#1d2330;--muted:#5b6473;--yellow:#f5c400;--bg:#f6f7f9;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{max-width:100%;height:auto;display:block}a{color:var(--navy)}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--gray2)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.25rem;color:var(--navy)}.brand b{color:#c79f00}.logo-mark{width:34px;height:28px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}nav a:hover{color:var(--navy)}
+.right{display:flex;align-items:center;gap:12px}.lang{font-weight:700;font-size:.85rem;text-decoration:none;border:1.5px solid var(--gray2);border-radius:8px;padding:5px 9px;color:var(--ink)}.lang span{color:var(--muted);font-weight:500}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy2);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:1rem}.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff}.btn.small{padding:8px 14px;font-size:.9rem}
+.menu-t{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--navy)}
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#2b4078);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:64px}
+.kicker{display:inline-block;color:var(--yellow);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 18px}.hero p{color:#d6dcea;font-size:1.1rem;margin:0 0 26px}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.stats{background:var(--navy2);color:#fff}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
+.stats div{text-align:center}.stats strong{display:block;color:var(--yellow);font-size:1.35rem}.stats span{color:#b9c2d6;font-size:.9rem}
+section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;color:var(--navy2)}.lead{color:var(--muted);max-width:720px;margin:0 0 36px;font-size:1.05rem}
+.alt{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--gray2);border-radius:var(--r);padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:1.05rem}.step p{margin:0;color:var(--muted);font-size:.95rem}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.card.custom{border:2px dashed var(--gray)}.card.custom .tag{background:var(--navy);color:var(--yellow)}
+.card{background:#fff;border:1px solid var(--gray2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .img{background:#eef1f4}.card .body{padding:24px;display:flex;flex-direction:column;flex:1}
+.tag{display:inline-block;background:var(--yellow);color:var(--navy2);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:20px;margin-bottom:10px;align-self:flex-start}
+.card h3{margin:0 0 6px;font-size:1.45rem;color:var(--navy2)}.card p{color:var(--muted);margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:20px}th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--gray2);vertical-align:top}th{color:var(--muted);font-weight:500;width:46%;padding-right:10px}td{font-weight:600}
+.card .btn{margin-top:auto;align-self:flex-start}.note{color:var(--muted);font-size:.85rem;margin-top:18px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why div{padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--gray2);border-top:4px solid var(--yellow)}
+.why h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy2)}.why p{margin:0;color:var(--muted);font-size:.95rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gal button{padding:0;border:1px solid var(--gray2);border-radius:10px;overflow:hidden;cursor:zoom-in;background:#eef1f4}
+.gal figcaption{font-size:.8rem;color:var(--muted);padding:6px 8px;text-align:left;background:#fff}
+.faq details{background:#fff;border:1px solid var(--gray2);border-radius:12px;padding:16px 20px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer;color:var(--navy2)}.faq details p{margin:10px 0 0;color:var(--muted)}
+.contact{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff}.contact h2{color:#fff}.contact .lead{color:#cdd5e6}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px}label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:#dfe5f1}
+input,select,textarea{font:inherit;padding:11px 12px;border-radius:9px;border:1px solid #3a4c7c;background:#fff;color:var(--ink)}textarea{min-height:120px;resize:vertical}
+.full{grid-column:1/-1}.fnote{color:#b9c2d6;font-size:.85rem;margin-top:14px}.fnote a{color:var(--yellow)}
+footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cdd5e6}
+.lb{position:fixed;inset:0;background:rgba(8,12,24,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.lb.open{display:flex}.lb img{max-height:90vh;border-radius:10px;background:#eef1f4}
+.lb button{position:absolute;top:16px;right:20px;background:var(--yellow);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+@media(max-width:900px){nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--gray2)}nav.open{display:block}nav ul{flex-direction:column;gap:0;padding:8px 20px}nav li a{display:block;padding:10px 0}
+.menu-t{display:block}.right .btn{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:40px}.steps,.why{grid-template-columns:1fr 1fr}.models{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:1fr 1fr}.stats .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps,.why{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+"""
+
+JS = r"""
+document.querySelector('.menu-t').addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+const lb=document.querySelector('.lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',()=>{lbi.src=b.dataset.full;lbi.alt=b.querySelector('img').alt;lb.classList.add('open')}));
+lb.addEventListener('click',e=>{if(e.target!==lbi)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+document.querySelectorAll('[data-model]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('f-bed');if(s)s.value=a.dataset.model}));
+const f=document.getElementById('qf');
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),L=JSON.parse(f.dataset.labels);
+let body='';for(const [k,v] of d.entries()){if(v)body+=L[k]+': '+v+'\n'}
+location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject+' - '+(d.get('company')||d.get('name')))+'&body='+encodeURIComponent(body)});
+"""
+
+def e(s): return html.escape(s, quote=True)
+
+def page(L):
+    t = T[L]; other = T["tr" if L == "en" else "en"]
+    ids = ["models", "how", "gallery", "faq", "contact"]
+    p = t["path"]; pre = "../" if L == "tr" else ""
+    nav = "".join(f'<li><a href="#{i}">{e(n)}</a></li>' for i, n in zip(ids, t["nav"]))
+    stats = "".join(f"<div><strong>{e(a)}</strong><span>{e(b)}</span></div>" for a, b in t["stats"])
+    steps = "".join(f'<div class="step"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t["how"])
+    cards = ""
+    for key, bed in (("mete", "3015"), ("umay", "4020"), ("kayra", "6020")):
+        m = t["models"][key]
+        rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], m["spec"]))
+        cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-front.webp" width="1600" height="1143" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
+<div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><table>{rows}</table>
+<a class="btn" href="#contact" data-model="{bed}">{e(t['quote_for'])} {e(m['name'].split(' ')[1])}</a></div></article>'''
+    c = t["custom"]
+    rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], c["spec"]))
+    cards += f'''<article class="card custom" id="custom"><div class="img"><img src="{pre}img/vacubridge-custom-front.webp" width="1600" height="1143" loading="lazy" alt="{e(c['alt'])}"></div>
+<div class="body"><span class="tag">{e(c['tag'])}</span><h3>{e(c['name'])}</h3><p>{e(c['p'])}</p><table>{rows}</table>
+<a class="btn" href="#contact" data-model="{e(t['f']['custom'])}">{e(c['btn'])}</a></div></article>'''
+    why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"])
+    gal = ""
+    for key in ("mete", "umay", "kayra"):
+        nm = t["models"][key]["name"]
+        for v in IMG[key]:
+            src = f"{pre}img/vacubridge-{key}-{v}.webp"
+            gal += f'<button type="button" data-full="{src}"><figure style="margin:0"><img src="{src}" width="1600" height="1143" loading="lazy" alt="{e(nm)} – {e(t["views"][v])}"><figcaption>{e(nm.replace("VacuBridge ", ""))} – {e(t["views"][v])}</figcaption></figure></button>'
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
+    fl = t["f"]
+    labels = {"name": fl["name"], "company": fl["company"], "email": fl["email"], "phone": fl["phone"], "laser": fl["laser"], "bed": fl["bed"], "message": fl["msg"]}
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "name": "VacuBridge", "url": SITE + "/", "email": EMAIL},
+        *[{"@type": "Product", "name": t["models"][k]["name"], "brand": {"@type": "Brand", "name": "VacuBridge"},
+           "description": t["models"][k]["p"], "image": f"{SITE}/img/vacubridge-{k}-front.webp", "category": "Sheet metal loading equipment"} for k in ("mete", "umay", "kayra")]]}
+    return f'''<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<link rel="canonical" href="{SITE}{p}">
+<link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="tr" href="{SITE}/tr/"><link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{SITE}{p}"><meta property="og:image" content="{SITE}/img/vacubridge-umay-low.webp"><meta property="og:locale" content="{'en_US' if L=='en' else 'tr_TR'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="{pre}img/vacubridge-umay-low.webp">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./">{LOGO}<span>Vacu<b>Bridge</b></span></a>
+<nav aria-label="Main"><ul>{nav}</ul></nav>
+<div class="right"><a class="lang" href="{t['other']}" hreflang="{other['lang']}" lang="{other['lang']}">{t['this_label']} <span>/ {t['other_label']}</span></a>
+<a class="btn small" href="#contact">{e(t['cta'])}</a><button class="menu-t" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" style="padding:0"><div class="wrap">
+<div><span class="kicker">{e(t['hero_kicker'])}</span><h1>{e(t['h1'])}</h1><p>{e(t['hero_p'])}</p>
+<div class="ctas"><a class="btn" href="#contact">{e(t['cta'])}</a><a class="btn ghost" href="#models">{e(t['see_models'])}</a></div></div>
+<div class="hero-img"><img src="{pre}img/vacubridge-umay-low.webp" width="1600" height="1143" alt="{e(t['models']['umay']['name'])} – {e(t['views']['low'])}" fetchpriority="high"></div>
+</div></section>
+<div class="stats"><div class="wrap">{stats}</div></div>
+<section id="how" class="alt"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="steps" style="margin-top:28px">{steps}</div></div></section>
+<section id="models"><div class="wrap"><h2>{e(t['models_h'])}</h2><p class="lead">{e(t['models_p'])}</p><div class="models">{cards}</div><p class="note">{e(t['spec_note'])}</p></div></section>
+<section class="alt"><div class="wrap"><h2>{e(t['why_h'])}</h2><div class="why" style="margin-top:28px">{why}</div></div></section>
+<section id="gallery"><div class="wrap"><h2>{e(t['gal_h'])}</h2><p class="lead">{e(t['gal_note'])}</p><div class="gal">{gal}</div></div></section>
+<section id="faq" class="alt faq"><div class="wrap" style="max-width:860px"><h2>{e(t['faq_h'])}</h2><div style="margin-top:24px">{faq}</div></div></section>
+<section id="contact" class="contact"><div class="wrap"><h2>{e(t['contact_h'])}</h2><p class="lead">{e(t['contact_p'])}</p>
+<form id="qf" data-to="{EMAIL}" data-subject="{e(t['subject'])}" data-labels='{e(json.dumps(labels, ensure_ascii=False))}'>
+<label>{e(fl['name'])}<input name="name" required autocomplete="name"></label>
+<label>{e(fl['company'])}<input name="company" autocomplete="organization"></label>
+<label>{e(fl['email'])}<input name="email" type="email" required autocomplete="email"></label>
+<label>{e(fl['phone'])}<input name="phone" type="tel" autocomplete="tel"></label>
+<label>{e(fl['laser'])}<input name="laser"></label>
+<label>{e(fl['bed'])}<select name="bed" id="f-bed"><option value="3015">3015 (3000 × 1500 mm) – Mete</option><option value="4020">4020 (4000 × 2000 mm) – Umay</option><option value="6020">6020 (6000 × 2000 mm) – Kayra</option><option value="{e(fl['custom'])}">{e(fl['custom'])}</option><option value="{e(fl['other'])}">{e(fl['other'])}</option></select></label>
+<label class="full">{e(fl['msg'])}<textarea name="message"></textarea></label>
+<div class="full"><button class="btn" type="submit">{e(fl['send'])}</button>
+<p class="fnote">{e(t['f_note'])} <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+</form></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 VacuBridge</span><span>{e(t['footer'])}</span><a href="{t['other']}" hreflang="{other['lang']}">{'Türkçe' if L=='en' else 'English'}</a></div></footer>
+<div class="lb" role="dialog" aria-modal="true"><button type="button">{e(t['lightbox_close'])}</button><img alt=""></div>
+<script>{JS}</script>
+</body></html>'''
+
+os.makedirs(f"{OUT}/tr", exist_ok=True)
+open(f"{OUT}/index.html", "w").write(page("en"))
+open(f"{OUT}/tr/index.html", "w").write(page("tr"))
+open(f"{OUT}/favicon.svg", "w").write(LOGO.replace('class="logo-mark" ', 'xmlns="http://www.w3.org/2000/svg" '))
+open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>{SITE}/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
+<url><loc>{SITE}/tr/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
+</urlset>
+''')
+print("built")
