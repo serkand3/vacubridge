@@ -116,4 +116,5 @@ f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),L=JSO
 let body='';for(const [k,v] of d.entries()){if(v)body+=L[k]+': '+v+'\n'}
 location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject+' - '+(d.get('company')||d.get('name')))+'&body='+encodeURIComponent(body)});
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "51a25a55aabf4ea1a9a32423b95c4e4f"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

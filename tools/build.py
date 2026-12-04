@@ -290,6 +290,7 @@ def page(L):
 <footer><div class="wrap"><span>© 2026 VacuBridge</span><span>{e(t['footer'])}</span><a href="{t['other']}" hreflang="{other['lang']}">{'Türkçe' if L=='en' else 'English'}</a></div></footer>
 <div class="lb" role="dialog" aria-modal="true"><button type="button">{e(t['lightbox_close'])}</button><img alt=""></div>
 <script>{JS}</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "51a25a55aabf4ea1a9a32423b95c4e4f"}}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>'''
 
 os.makedirs(f"{OUT}/tr", exist_ok=True)
