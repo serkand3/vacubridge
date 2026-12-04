@@ -35,7 +35,7 @@ T = {
   "models": {
     "mete": {"name": "VacuBridge Mete 3015", "tag": "For 3 × 1.5 m laser beds",
               "p": "The compact model for 3015 fiber lasers and smaller workshops. Quick, simple sheet loading in a small footprint.",
-              "price": "$12,900", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm stainless, full-size sheet", "4 × Ø200 mm", "Pneumatic, 2 × Ø80 × 700 mm cylinders (472 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 4.3 × 5.1 × 3.9 m"]},
+              "price": "$12,900", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm stainless, full-size sheet", "4 × Ø200 mm", "Pneumatic, 2 × Ø100 × 700 mm cylinders (766 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 4.3 × 5.1 × 3.9 m"]},
     "umay": {"name": "VacuBridge Umay 4020", "tag": "For 4 × 2 m laser beds",
               "p": "The everyday workhorse for the most popular large-format fiber lasers. Also handles 3 × 1.5 m sheets.",
               "price": "$16,900", "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "317 kg", "5 mm stainless, full-size sheet", "6 × Ø200 mm", "Pneumatic, 4 × Ø80 × 700 mm cylinders (943 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 5.3 × 6.1 × 3.9 m"]},
@@ -101,7 +101,7 @@ T = {
   "models": {
     "mete": {"name": "VacuBridge Mete 3015", "tag": "3 × 1,5 m lazer tablaları için",
               "p": "3015 fiber lazerler ve küçük atölyeler için kompakt model. Küçük bir alanda hızlı ve basit sac yükleme.",
-              "price": "12.900 USD", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm paslanmaz, tam boy sac", "4 × Ø200 mm", "Pnömatik, 2 × Ø80 × 700 mm silindir (6 bar'da 472 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 4,3 × 5,1 × 3,9 m"]},
+              "price": "12.900 USD", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm paslanmaz, tam boy sac", "4 × Ø200 mm", "Pnömatik, 2 × Ø100 × 700 mm silindir (6 bar'da 766 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 4,3 × 5,1 × 3,9 m"]},
     "umay": {"name": "VacuBridge Umay 4020", "tag": "4 × 2 m lazer tablaları için",
               "p": "En yaygın büyük formatlı fiber lazerler için günlük iş makinesi. 3 × 1,5 m sacları da taşır.",
               "price": "16.900 USD", "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "317 kg", "5 mm paslanmaz, tam boy sac", "6 × Ø200 mm", "Pnömatik, 4 × Ø80 × 700 mm silindir (6 bar'da 943 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 5,3 × 6,1 × 3,9 m"]},
