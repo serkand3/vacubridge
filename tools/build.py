@@ -3,6 +3,7 @@ import os, json, html
 
 SITE = "https://vacubridge.com"
 EMAIL = "info@vacubridge.com"
+PRICE = {"mete": "12900", "umay": "16900", "kayra": "22900"}
 OUT = "site"
 
 IMG = {
@@ -20,38 +21,42 @@ T = {
   "cta": "Request a quote",
   "hero_kicker": "Vacuum gantry sheet loaders",
   "h1": "Load heavy sheets onto your laser in one move, with one operator",
-  "hero_p": "VacuBridge is a vacuum gantry that stands over your fiber laser's shuttle table. It picks the top sheet from the stack with vacuum cups and lowers it straight onto the table: no crane hooks, no forklift juggling, no lifting by hand.",
+  "hero_p": "VacuBridge is a vacuum gantry that spans your fiber laser's shuttle table and a stack table beside it. It picks the top sheet with vacuum cups, carries it across and lowers it onto the shuttle table: no crane hooks, no forklift juggling, no lifting by hand.",
   "see_models": "See the models",
-  "stats": [("3015, 4020, 6020", "laser bed sizes"), ("up to 2,000 kg", "sheet weight"), ("1–20 mm", "sheet thickness"), ("1 operator", "to load a sheet")],
+  "stats": [("3015, 4020, 6020", "laser bed sizes"), ("from $12,900", "list price, excl. VAT"), ("up to 5 mm", "stainless, full-size sheet"), ("1 operator", "to load a sheet")],
   "how_h": "How it works",
-  "how": [("Place the stack", "Put the sheet stack in the loading zone under the gantry with a forklift or crane."),
+  "how": [("Place the stack", "Put the sheet stack on the stack table beside the laser bed with a forklift or crane."),
           ("Pick", "The vacuum cups come down onto the top sheet and grip it. A gauge and alarm show the vacuum level."),
-          ("Lift and position", "The gantry lifts the sheet clear of the stack and holds it over the shuttle table."),
+          ("Lift and carry", "Pneumatic cylinders lift the sheet clear of the stack and the bridge travels across to the shuttle table."),
           ("Lower and cut", "The sheet is lowered onto the table and released. The table goes into the laser and cutting starts.")],
   "models_h": "Three standard models, or a custom design",
-  "models_p": "All standard models share the same frame design, vacuum system and controls. Choose the one that matches your laser's shuttle table, or ask us for a custom design.",
-  "spec_labels": ["Laser bed", "Max. sheet size", "Max. sheet weight", "Sheet thickness", "Vacuum cups", "Lifting", "Control", "Power supply", "Approx. footprint (L × W × H)"],
+  "models_p": "Clear list prices, no guesswork. All standard models share the same frame design, vacuum system and controls. Choose the one that matches your laser's shuttle table, or ask us for a custom design.",
+  "spec_labels": ["Laser bed", "Max. sheet size", "Max. sheet weight", "Max. thickness", "Vacuum cups", "Lifting", "Control", "Power", "Approx. footprint (L × W × H)"],
   "models": {
     "mete": {"name": "VacuBridge Mete 3015", "tag": "For 3 × 1.5 m laser beds",
               "p": "The compact model for 3015 fiber lasers and smaller workshops. Quick, simple sheet loading in a small footprint.",
-              "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "800 kg", "1–20 mm", "4", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 3.0 × 2.9 × 3.4 m"]},
+              "price": "$12,900", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm stainless, full-size sheet", "4 × Ø200 mm", "Pneumatic, 2 × Ø80 × 700 mm cylinders (472 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 4.3 × 5.1 × 3.9 m"]},
     "umay": {"name": "VacuBridge Umay 4020", "tag": "For 4 × 2 m laser beds",
               "p": "The everyday workhorse for the most popular large-format fiber lasers. Also handles 3 × 1.5 m sheets.",
-              "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "1,300 kg", "1–20 mm", "6", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 3.8 × 3.5 × 3.4 m"]},
+              "price": "$16,900", "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "317 kg", "5 mm stainless, full-size sheet", "6 × Ø200 mm", "Pneumatic, 4 × Ø80 × 700 mm cylinders (943 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 5.3 × 6.1 × 3.9 m"]},
     "kayra": {"name": "VacuBridge Kayra 6020", "tag": "For 6 × 2 m laser beds",
-              "p": "The long-format model for 6-metre lasers and heavy plate. Also handles 4 × 2 m sheets.",
-              "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "2,000 kg", "1–20 mm", "8", "Electric hoist with guide rods", "Hand pendant", "400 V, 3-phase", "≈ 5.2 × 3.5 × 3.4 m"]},
+              "p": "The long-format model for 6-metre lasers. Also handles 4 × 2 m and 3 × 1.5 m sheets.",
+              "price": "$22,900", "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "476 kg", "5 mm stainless, full-size sheet", "8 × Ø200 mm", "Pneumatic, 6 × Ø80 × 700 mm cylinders (1,415 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 7.3 × 6.1 × 3.9 m"]},
   },
   "custom": {"name": "VacuBridge Custom", "tag": "Built to your laser and hall",
              "p": "Another bed size, a heavier load or a tight hall? We design the gantry around your laser and your sheets.",
-             "spec": ["Any size, e.g. 6025, 8025, 12025", "To your requirement", "To your requirement", "To your requirement", "Sized to your sheets", "Electric hoist with guide rods", "Hand pendant or to your spec", "To your site supply", "Designed for your hall"],
-             "btn": "Request a custom design", "alt": "VacuBridge custom design – illustration of a long-format gantry"},
+             "spec": ["Any size, e.g. 6025, 8025, 12025", "To your requirement", "To your requirement", "To your requirement", "Sized to your sheets", "Pneumatic, sized to your load", "Hand pendant or to your spec", "To your site supply", "Designed for your hall"],
+             "price": "Price on request", "btn": "Request a custom design", "alt": "VacuBridge custom design – illustration of a long-format gantry"},
   "quote_for": "Request a quote for",
+  "price_from": "From", "price_note": "excl. VAT · ex-works",
+  "incl_h": "Every standard model includes",
+  "incl": ["Steel portal frame and stack table", "Pneumatic lift with Ø80 × 700 mm cylinders", "Vacuum system with Ø200 mm cups, gauge and low-vacuum alarm", "Control box with hand pendant and emergency stop", "Factory test before delivery"],
+  "excl": "Not included: VAT, shipping and installation (quoted with your order), compressed-air supply, the laser machine and its shuttle table.",
   "spec_note": "Specifications are preliminary and may change with final design. Other bed sizes on request.",
   "why_h": "Why VacuBridge",
   "why": [("Safer loading", "Heavy and sharp-edged sheets stay on the vacuum cups, not in your operators' hands."),
           ("Less idle laser time", "Load the next sheet quickly so the laser spends more of the shift cutting."),
-          ("Works beside your laser", "Built to stand over a standard shuttle table, with its own controls."),
+          ("Works beside your laser", "Spans a standard shuttle table and its own stack table, with its own controls."),
           ("Gentle on surfaces", "Rubber vacuum cups help protect stainless steel and aluminium surfaces."),
           ("Bolted, rigid frame", "A steel portal frame fixed to the floor, sized to your bed and your hall."),
           ("One operator", "A single person can load a full-size sheet from the pendant.")],
@@ -63,7 +68,9 @@ T = {
           ("Is the shuttle table included?", "No. The shuttle table belongs to your laser machine. In our illustrations it is drawn as a blue wireframe for reference only."),
           ("Which sheet sizes can it handle?", "Mete 3015 handles sheets up to 3000 × 1500 mm, Umay 4020 up to 4000 × 2000 mm and Kayra 6020 up to 6000 × 2000 mm. Each also handles smaller standard sheets."),
           ("Can you build a custom size?", "Yes. Other bed sizes, heights and capacities are available on request. Tell us what you need in the quote form."),
-          ("How do I get a price and delivery time?", "Use the quote form below. Price and delivery time depend on the model, options and installation site, and are confirmed in your written quote.")],
+          ("How much does it cost?", "List prices start at $12,900 for Mete 3015, $16,900 for Umay 4020 and $22,900 for Kayra 6020, excluding VAT, ex-works. Custom designs are priced on request."),
+          ("What is included in the price?", "The steel portal frame and stack table, the pneumatic lift, the vacuum system with cups, gauge and alarm, the control box with hand pendant, and a factory test. VAT, shipping, installation and your compressed-air supply are not included."),
+          ("How do I get a final price and delivery time?", "Use the quote form below. Your written quote confirms the final price, delivery time, shipping and installation for your site.")],
   "contact_h": "Request a quote",
   "contact_p": "Tell us about your laser and your sheets. We will get back to you with a quote.",
   "f": {"name": "Name", "company": "Company", "email": "Email", "phone": "Phone (optional)", "laser": "Laser brand and model", "bed": "Laser bed size", "msg": "Message (sheet thickness, weight, questions)", "send": "Send request", "other": "Other / not sure", "custom": "Custom design"},
@@ -80,38 +87,42 @@ T = {
   "cta": "Teklif isteyin",
   "hero_kicker": "Vakumlu portal sac yükleyiciler",
   "h1": "Ağır sacları lazerinize tek hareketle, tek operatörle yükleyin",
-  "hero_p": "VacuBridge, fiber lazerinizin mekik tablasının üzerinde duran vakumlu bir portaldır. Vakum vantuzlarıyla yığındaki en üstteki sacı alır ve doğrudan tablaya indirir: vinç kancası yok, forkliftle uğraş yok, elle kaldırma yok.",
+  "hero_p": "VacuBridge, fiber lazerinizin mekik tablasını ve yanındaki istif tablasını kapsayan vakumlu bir portaldır. En üstteki sacı vakum vantuzlarıyla alır, karşıya taşır ve mekik tablasına indirir: vinç kancası yok, forkliftle uğraş yok, elle kaldırma yok.",
   "see_models": "Modelleri inceleyin",
-  "stats": [("3015, 4020, 6020", "lazer tabla ölçüleri"), ("2.000 kg'a kadar", "sac ağırlığı"), ("1–20 mm", "sac kalınlığı"), ("1 operatör", "ile sac yükleme")],
+  "stats": [("3015, 4020, 6020", "lazer tabla ölçüleri"), ("12.900 USD'den", "liste fiyatı, KDV hariç"), ("5 mm'ye kadar", "paslanmaz, tam boy sac"), ("1 operatör", "ile sac yükleme")],
   "how_h": "Nasıl çalışır",
-  "how": [("Yığını yerleştirin", "Sac yığınını forklift veya vinçle portalın altındaki yükleme alanına koyun."),
+  "how": [("Yığını yerleştirin", "Sac yığınını forklift veya vinçle lazer tablasının yanındaki istif tablasına koyun."),
           ("Alın", "Vakum vantuzları en üstteki sacın üzerine iner ve sacı tutar. Vakum seviyesi gösterge ve alarmla izlenir."),
-          ("Kaldırın ve konumlayın", "Portal sacı yığından kaldırır ve mekik tablasının üzerinde tutar."),
+          ("Kaldırın ve taşıyın", "Pnömatik silindirler sacı yığından kaldırır, köprü mekik tablasının üzerine ilerler."),
           ("İndirin ve kesin", "Sac tablaya indirilir ve bırakılır. Tabla lazerin içine girer ve kesim başlar.")],
   "models_h": "Üç standart model veya özel tasarım",
-  "models_p": "Tüm standart modeller aynı şase tasarımını, vakum sistemini ve kumandayı kullanır. Lazerinizin mekik tablasına uyan modeli seçin veya bizden özel tasarım isteyin.",
-  "spec_labels": ["Lazer tablası", "Maks. sac ölçüsü", "Maks. sac ağırlığı", "Sac kalınlığı", "Vakum vantuzu", "Kaldırma", "Kumanda", "Besleme", "Yaklaşık ölçüler (U × G × Y)"],
+  "models_p": "Açık liste fiyatları, tahmine gerek yok. Tüm standart modeller aynı şase tasarımını, vakum sistemini ve kumandayı kullanır. Lazerinizin mekik tablasına uyan modeli seçin veya bizden özel tasarım isteyin.",
+  "spec_labels": ["Lazer tablası", "Maks. sac ölçüsü", "Maks. sac ağırlığı", "Maks. kalınlık", "Vakum vantuzu", "Kaldırma", "Kumanda", "Güç", "Yaklaşık ölçüler (U × G × Y)"],
   "models": {
     "mete": {"name": "VacuBridge Mete 3015", "tag": "3 × 1,5 m lazer tablaları için",
               "p": "3015 fiber lazerler ve küçük atölyeler için kompakt model. Küçük bir alanda hızlı ve basit sac yükleme.",
-              "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "800 kg", "1–20 mm", "4", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 3,0 × 2,9 × 3,4 m"]},
+              "price": "12.900 USD", "spec": ["3015 (3000 × 1500 mm)", "3000 × 1500 mm", "178 kg", "5 mm paslanmaz, tam boy sac", "4 × Ø200 mm", "Pnömatik, 2 × Ø80 × 700 mm silindir (6 bar'da 472 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 4,3 × 5,1 × 3,9 m"]},
     "umay": {"name": "VacuBridge Umay 4020", "tag": "4 × 2 m lazer tablaları için",
               "p": "En yaygın büyük formatlı fiber lazerler için günlük iş makinesi. 3 × 1,5 m sacları da taşır.",
-              "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "1.300 kg", "1–20 mm", "6", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 3,8 × 3,5 × 3,4 m"]},
+              "price": "16.900 USD", "spec": ["4020 (4000 × 2000 mm)", "4000 × 2000 mm", "317 kg", "5 mm paslanmaz, tam boy sac", "6 × Ø200 mm", "Pnömatik, 4 × Ø80 × 700 mm silindir (6 bar'da 943 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 5,3 × 6,1 × 3,9 m"]},
     "kayra": {"name": "VacuBridge Kayra 6020", "tag": "6 × 2 m lazer tablaları için",
-              "p": "6 metrelik lazerler ve ağır plakalar için uzun format model. 4 × 2 m sacları da taşır.",
-              "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "2.000 kg", "1–20 mm", "8", "Kılavuz milli elektrikli vinç", "El kumandası", "400 V, 3 faz", "≈ 5,2 × 3,5 × 3,4 m"]},
+              "p": "6 metrelik lazerler için uzun format model. 4 × 2 m ve 3 × 1,5 m sacları da taşır.",
+              "price": "22.900 USD", "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "476 kg", "5 mm paslanmaz, tam boy sac", "8 × Ø200 mm", "Pnömatik, 6 × Ø80 × 700 mm silindir (6 bar'da 1.415 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 7,3 × 6,1 × 3,9 m"]},
   },
   "custom": {"name": "VacuBridge Özel Tasarım", "tag": "Lazerinize ve holünüze göre",
              "p": "Farklı bir tabla ölçüsü, daha ağır yük veya dar bir hol mü? Portalı lazerinize ve saclarınıza göre tasarlıyoruz.",
-             "spec": ["Her ölçü, ör. 6025, 8025, 12025", "İhtiyacınıza göre", "İhtiyacınıza göre", "İhtiyacınıza göre", "Saclarınıza göre", "Kılavuz milli elektrikli vinç", "El kumandası veya isteğinize göre", "Tesisinizin beslemesine göre", "Holünüze göre tasarlanır"],
-             "btn": "Özel tasarım teklifi isteyin", "alt": "VacuBridge özel tasarım – uzun format portal görseli"},
+             "spec": ["Her ölçü, ör. 6025, 8025, 12025", "İhtiyacınıza göre", "İhtiyacınıza göre", "İhtiyacınıza göre", "Saclarınıza göre", "Pnömatik, yükünüze göre boyutlandırılır", "El kumandası veya isteğinize göre", "Tesisinizin beslemesine göre", "Holünüze göre tasarlanır"],
+             "price": "Fiyat teklif üzerine", "btn": "Özel tasarım teklifi isteyin", "alt": "VacuBridge özel tasarım – uzun format portal görseli"},
   "quote_for": "Teklif isteyin:",
+  "price_from": "Başlangıç", "price_note": "KDV hariç · fabrika teslim",
+  "incl_h": "Her standart modele dahildir",
+  "incl": ["Çelik portal şase ve istif tablası", "Ø80 × 700 mm silindirli pnömatik kaldırma", "Ø200 mm vantuzlu vakum sistemi, gösterge ve düşük vakum alarmı", "El kumandalı ve acil stoplu kumanda panosu", "Teslimat öncesi fabrika testi"],
+  "excl": "Dahil değildir: KDV, nakliye ve kurulum (siparişle birlikte teklif edilir), basınçlı hava beslemesi, lazer makinesi ve mekik tablası.",
   "spec_note": "Teknik özellikler ön bilgidir ve nihai tasarımla değişebilir. Diğer tabla ölçüleri talep üzerine yapılır.",
   "why_h": "Neden VacuBridge",
   "why": [("Daha güvenli yükleme", "Ağır ve keskin kenarlı saclar operatörün elinde değil, vakum vantuzlarında taşınır."),
           ("Lazer daha az bekler", "Sonraki sacı hızla yükleyin, lazer vardiyanın daha büyük kısmında kessin."),
-          ("Lazerinizin yanında çalışır", "Standart bir mekik tablasının üzerinde durmak üzere, kendi kumandasıyla tasarlandı."),
+          ("Lazerinizin yanında çalışır", "Standart bir mekik tablasını ve kendi istif tablasını kapsar, kendi kumandasıyla çalışır."),
           ("Yüzeyi korur", "Kauçuk vakum vantuzları paslanmaz çelik ve alüminyum yüzeylerin korunmasına yardımcı olur."),
           ("Cıvatalı, rijit şase", "Zemine sabitlenen çelik portal şase, tablanıza ve holünüze göre boyutlandırılır."),
           ("Tek operatör", "Tam boy bir sacı tek kişi el kumandasından yükleyebilir.")],
@@ -123,7 +134,9 @@ T = {
           ("Mekik tablası dahil mi?", "Hayır. Mekik tablası lazer makinenize aittir. Görsellerimizde yalnızca referans için mavi tel kafes olarak çizilmiştir."),
           ("Hangi sac ölçülerini taşır?", "Mete 3015, 3000 × 1500 mm'ye kadar; Umay 4020, 4000 × 2000 mm'ye kadar; Kayra 6020, 6000 × 2000 mm'ye kadar sacları taşır. Her model daha küçük standart sacları da taşır."),
           ("Özel ölçüde yapabilir misiniz?", "Evet. Diğer tabla ölçüleri, yükseklikler ve kapasiteler talep üzerine yapılır. İhtiyacınızı teklif formunda belirtin."),
-          ("Fiyat ve teslim süresini nasıl öğrenirim?", "Aşağıdaki teklif formunu kullanın. Fiyat ve teslim süresi modele, seçeneklere ve kurulum yerine bağlıdır ve yazılı teklifinizde teyit edilir.")],
+          ("Fiyatı ne kadar?", "Liste fiyatları Mete 3015 için 12.900 USD, Umay 4020 için 16.900 USD ve Kayra 6020 için 22.900 USD'den başlar; KDV hariç, fabrika teslimdir. Özel tasarımlar teklif üzerine fiyatlandırılır."),
+          ("Fiyata neler dahil?", "Çelik portal şase ve istif tablası, pnömatik kaldırma, vantuz, gösterge ve alarmlı vakum sistemi, el kumandalı kumanda panosu ve fabrika testi. KDV, nakliye, kurulum ve basınçlı hava beslemeniz dahil değildir."),
+          ("Kesin fiyatı ve teslim süresini nasıl öğrenirim?", "Aşağıdaki teklif formunu kullanın. Yazılı teklifiniz tesisinize göre kesin fiyatı, teslim süresini, nakliye ve kurulumu teyit eder.")],
   "contact_h": "Teklif isteyin",
   "contact_p": "Bize lazerinizi ve saclarınızı anlatın, size teklifle dönelim.",
   "f": {"name": "Ad soyad", "company": "Firma", "email": "E-posta", "phone": "Telefon (isteğe bağlı)", "laser": "Lazer markası ve modeli", "bed": "Lazer tabla ölçüsü", "msg": "Mesaj (sac kalınlığı, ağırlık, sorularınız)", "send": "Talebi gönder", "other": "Diğer / emin değilim", "custom": "Özel tasarım"},
@@ -167,6 +180,8 @@ section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;col
 .tag{display:inline-block;background:var(--yellow);color:var(--navy2);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:20px;margin-bottom:10px;align-self:flex-start}
 .card h3{margin:0 0 6px;font-size:1.45rem;color:var(--navy2)}.card p{color:var(--muted);margin:0 0 16px}
 table{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:20px}th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--gray2);vertical-align:top}th{color:var(--muted);font-weight:500;width:46%;padding-right:10px}td{font-weight:600}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:var(--bg);border-left:4px solid var(--yellow);border-radius:8px;padding:10px 14px;margin:0 0 16px}.price span{color:var(--muted);font-size:.9rem;font-weight:600}.price strong{font-size:1.7rem;line-height:1.1;color:var(--navy2)}.price strong.req{font-size:1.15rem}.price small{color:var(--muted);font-size:.82rem}
+.incl{margin-top:24px;background:var(--bg);border:1px solid var(--gray2);border-radius:var(--r);padding:22px 24px}.incl h3{margin:0 0 10px;color:var(--navy2);font-size:1.1rem}.incl ul{margin:0 0 12px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}.incl li{padding-left:24px;position:relative}.incl li:before{content:"✓";position:absolute;left:0;color:var(--navy);font-weight:800}.incl p{margin:0;color:var(--muted);font-size:.9rem}
 .card .btn{margin-top:auto;align-self:flex-start}.note{color:var(--muted);font-size:.85rem;margin-top:18px}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why div{padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--gray2);border-top:4px solid var(--yellow)}
 .why h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy2)}.why p{margin:0;color:var(--muted);font-size:.95rem}
@@ -213,12 +228,12 @@ def page(L):
         m = t["models"][key]
         rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], m["spec"]))
         cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
-<div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><table>{rows}</table>
+<div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><div class="price"><span>{e(t['price_from'])}</span><strong>{e(m['price'])}</strong><small>{e(t['price_note'])}</small></div><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{bed}">{e(t['quote_for'])} {e(m['name'].split(' ')[1])}</a></div></article>'''
     c = t["custom"]
     rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], c["spec"]))
     cards += f'''<article class="card custom" id="custom"><div class="img"><img src="{pre}img/vacubridge-custom-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(c['alt'])}"></div>
-<div class="body"><span class="tag">{e(c['tag'])}</span><h3>{e(c['name'])}</h3><p>{e(c['p'])}</p><table>{rows}</table>
+<div class="body"><span class="tag">{e(c['tag'])}</span><h3>{e(c['name'])}</h3><p>{e(c['p'])}</p><div class="price"><strong class="req">{e(c['price'])}</strong></div><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{e(t['f']['custom'])}">{e(c['btn'])}</a></div></article>'''
     why = "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"])
     gal = ""
@@ -238,7 +253,10 @@ def page(L):
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "VacuBridge", "url": SITE + "/", "email": EMAIL},
         *[{"@type": "Product", "name": t["models"][k]["name"], "brand": {"@type": "Brand", "name": "VacuBridge"},
-           "description": t["models"][k]["p"], "image": f"{SITE}/img/vacubridge-{k}-front.webp", "category": "Sheet metal loading equipment"} for k in ("mete", "umay", "kayra")]]}
+           "description": t["models"][k]["p"], "image": f"{SITE}/img/vacubridge-{k}-photo.webp", "category": "Sheet metal loading equipment",
+           "offers": {"@type": "Offer", "url": f"{SITE}{p}#{k}", "priceCurrency": "USD", "price": PRICE[k],
+                      "priceSpecification": {"@type": "UnitPriceSpecification", "price": PRICE[k], "priceCurrency": "USD", "valueAddedTaxIncluded": False},
+                      "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "VacuBridge"}}} for k in ("mete", "umay", "kayra")]]}
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -270,7 +288,7 @@ def page(L):
 </div></section>
 <div class="stats"><div class="wrap">{stats}</div></div>
 <section id="how" class="alt"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="steps" style="margin-top:28px">{steps}</div></div></section>
-<section id="models"><div class="wrap"><h2>{e(t['models_h'])}</h2><p class="lead">{e(t['models_p'])}</p><div class="models">{cards}</div><p class="note">{e(t['spec_note'])}</p></div></section>
+<section id="models"><div class="wrap"><h2>{e(t['models_h'])}</h2><p class="lead">{e(t['models_p'])}</p><div class="models">{cards}</div><div class="incl"><h3>{e(t['incl_h'])}</h3><ul>{"".join(f"<li>{e(i)}</li>" for i in t['incl'])}</ul><p>{e(t['excl'])}</p></div><p class="note">{e(t['spec_note'])}</p></div></section>
 <section class="alt"><div class="wrap"><h2>{e(t['why_h'])}</h2><div class="why" style="margin-top:28px">{why}</div></div></section>
 <section id="gallery"><div class="wrap"><h2>{e(t['gal_h'])}</h2><p class="lead">{e(t['gal_note'])}</p><div class="gal">{gal}</div></div></section>
 <section id="faq" class="alt faq"><div class="wrap" style="max-width:860px"><h2>{e(t['faq_h'])}</h2><div style="margin-top:24px">{faq}</div></div></section>
