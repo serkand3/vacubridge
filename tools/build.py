@@ -57,6 +57,9 @@ T = {
   "incl": ["Steel portal frame and stack table", "Pneumatic lift with Ø80 or Ø100 × 700 mm cylinders", "Vacuum system with Ø200 mm cups, gauge and low-vacuum alarm", "Control box with hand pendant and emergency stop", "Factory test before delivery"],
   "excl": "Not included: VAT, shipping and installation (quoted with your order), compressed-air supply, the laser machine and its shuttle table.",
   "spec_note": "Specifications are preliminary and may change with final design. Other bed sizes on request.",
+  "sel_h": "Which model fits your laser?",
+  "sel_cols": ["Model", "Laser bed", "Max. full-size sheet", "Lift cylinders", "Price from"],
+  "sel_details": "Details", "sel_custom_bed": "Any other size", "sel_custom": "To your requirement",
   "why_h": "Why VacuBridge",
   "why": [("Safer loading", "Heavy and sharp-edged sheets stay on the vacuum cups, not in your operators' hands."),
           ("Less idle laser time", "Load the next sheet quickly so the laser spends more of the shift cutting."),
@@ -126,6 +129,9 @@ T = {
   "incl": ["Çelik portal şase ve istif tablası", "Ø80 veya Ø100 × 700 mm silindirli pnömatik kaldırma", "Ø200 mm vantuzlu vakum sistemi, gösterge ve düşük vakum alarmı", "El kumandalı ve acil stoplu kumanda panosu", "Teslimat öncesi fabrika testi"],
   "excl": "Dahil değildir: KDV, nakliye ve kurulum (siparişle birlikte teklif edilir), basınçlı hava beslemesi, lazer makinesi ve mekik tablası.",
   "spec_note": "Teknik özellikler ön bilgidir ve nihai tasarımla değişebilir. Diğer tabla ölçüleri talep üzerine yapılır.",
+  "sel_h": "Lazerinize hangi model uyar?",
+  "sel_cols": ["Model", "Lazer tablası", "Maks. tam boy sac", "Kaldırma silindiri", "Başlangıç fiyatı"],
+  "sel_details": "Detaylar", "sel_custom_bed": "Diğer tüm ölçüler", "sel_custom": "İhtiyacınıza göre",
   "why_h": "Neden VacuBridge",
   "why": [("Daha güvenli yükleme", "Ağır ve keskin kenarlı saclar operatörün elinde değil, vakum vantuzlarında taşınır."),
           ("Lazer daha az bekler", "Sonraki sacı hızla yükleyin, lazer vardiyanın daha büyük kısmında kessin."),
@@ -189,6 +195,7 @@ section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;col
 table{width:100%;border-collapse:collapse;font-size:.93rem;margin-bottom:20px}th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--gray2);vertical-align:top}th{color:var(--muted);font-weight:500;width:46%;padding-right:10px}td{font-weight:600}
 .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;background:var(--bg);border-left:4px solid var(--yellow);border-radius:8px;padding:10px 14px;margin:0 0 16px}.price span{color:var(--muted);font-size:.9rem;font-weight:600}.price strong{font-size:1.7rem;line-height:1.1;color:var(--navy2)}.price strong.req{font-size:1.15rem}.price small{color:var(--muted);font-size:.82rem}
 .incl{margin-top:24px;background:var(--bg);border:1px solid var(--gray2);border-radius:var(--r);padding:22px 24px}.incl h3{margin:0 0 10px;color:var(--navy2);font-size:1.1rem}.incl ul{margin:0 0 12px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}.incl li{padding-left:24px;position:relative}.incl li:before{content:"✓";position:absolute;left:0;color:var(--navy);font-weight:800}.incl p{margin:0;color:var(--muted);font-size:.9rem}
+.sel{background:#fff;border:1px solid var(--gray2);border-radius:var(--r);padding:22px 24px;margin:0 0 28px;box-shadow:0 1px 2px rgba(10,20,40,.04)}.sel h3{margin:0 0 12px;color:var(--navy2);font-size:1.15rem}.sel-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.sel table{width:100%;min-width:640px;border-collapse:collapse;font-size:.95rem}.sel th,.sel td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--gray2);vertical-align:top}.sel thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;border-bottom:2px solid var(--navy)}.sel tbody th a{color:var(--navy2);font-weight:800;text-decoration:none;border-bottom:2px solid var(--yellow)}.sel tbody th a:hover{color:var(--navy)}.sel tbody tr:hover{background:var(--bg)}.sel tbody tr:last-child th,.sel tbody tr:last-child td{border-bottom:0;color:var(--muted)}.sel .sub{color:var(--muted);font-size:.85rem;white-space:nowrap}.sel td,.sel th{white-space:nowrap}.sel tbody th{position:sticky;left:0;background:#fff;z-index:1}.sel tbody tr:hover th{background:var(--bg)}.sel thead th:first-child{position:sticky;left:0;background:#fff;z-index:2}.sel tbody tr:last-child td{white-space:normal}.sel .pr{font-weight:800;color:var(--navy2);white-space:nowrap}.sel-note{margin:10px 0 0;color:var(--muted);font-size:.82rem}
 .card .btn{margin-top:auto;align-self:flex-start}.note{color:var(--muted);font-size:.85rem;margin-top:18px}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.why div{padding:22px;border-radius:var(--r);background:#fff;border:1px solid var(--gray2);border-top:4px solid var(--yellow)}
 .why h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy2)}.why p{margin:0;color:var(--muted);font-size:.95rem}
@@ -237,6 +244,15 @@ def page(L):
         cards += f'''<article class="card" id="{key}"><div class="img"><img src="{pre}img/vacubridge-{key}-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(m['name'])} – {e(t['views']['front'])}"></div>
 <div class="body"><span class="tag">{e(m['tag'])}</span><h3>{e(m['name'])}</h3><p>{e(m['p'])}</p><div class="price"><span>{e(t['price_from'])}</span><strong>{e(m['price'])}</strong><small>{e(t['price_note'])}</small></div><table>{rows}</table>
 <a class="btn" href="#contact" data-model="{bed}">{e(t['quote_for'])} {e(' '.join(m['name'].split(' ')[1:-1]))}</a></div></article>'''
+    import re as _re
+    srows = ""
+    for key, bed in MODELS:
+        m = t["models"][key]; sp = m["spec"]
+        cyl = _re.search(r"\d+ × Ø\d+", sp[5]).group(0)
+        cap = _re.search(r"\(([^)]*)\)", sp[5]).group(1)
+        srows += f'<tr><th scope="row"><a href="#{key}">{e(m["name"].replace("VacuBridge ", ""))}</a></th><td>{e(sp[0])}</td><td>{e(sp[3].split(",")[0])} <span class="sub">({e(sp[2])})</span></td><td>{e(cyl)} <span class="sub">({e(cap)})</span></td><td class="pr">{e(m["price"])}</td></tr>'
+    srows += f'<tr><th scope="row"><a href="#custom">{e(t["custom"]["name"].replace("VacuBridge ", ""))}</a></th><td>{e(t["sel_custom_bed"])}</td><td>{e(t["sel_custom"])}</td><td>{e(t["sel_custom"])}</td><td class="pr">{e(t["custom"]["price"])}</td></tr>'
+    seltable = f'<div class="sel"><h3>{e(t["sel_h"])}</h3><div class="sel-scroll"><table><thead><tr>{"".join(f"<th scope=col>{e(c)}</th>" for c in t["sel_cols"])}</tr></thead><tbody>{srows}</tbody></table></div><p class="sel-note">{e(t["price_note"])}</p></div>'
     c = t["custom"]
     rows = "".join(f"<tr><th>{e(l)}</th><td>{e(v)}</td></tr>" for l, v in zip(t["spec_labels"], c["spec"]))
     cards += f'''<article class="card custom" id="custom"><div class="img"><img src="{pre}img/vacubridge-custom-photo.webp" width="1600" height="1062" loading="lazy" alt="{e(c['alt'])}"></div>
@@ -295,7 +311,7 @@ def page(L):
 </div></section>
 <div class="stats"><div class="wrap">{stats}</div></div>
 <section id="how" class="alt"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="steps" style="margin-top:28px">{steps}</div></div></section>
-<section id="models"><div class="wrap"><h2>{e(t['models_h'])}</h2><p class="lead">{e(t['models_p'])}</p><div class="models">{cards}</div><div class="incl"><h3>{e(t['incl_h'])}</h3><ul>{"".join(f"<li>{e(i)}</li>" for i in t['incl'])}</ul><p>{e(t['excl'])}</p></div><p class="note">{e(t['spec_note'])}</p></div></section>
+<section id="models"><div class="wrap"><h2>{e(t['models_h'])}</h2><p class="lead">{e(t['models_p'])}</p>{seltable}<div class="models">{cards}</div><div class="incl"><h3>{e(t['incl_h'])}</h3><ul>{"".join(f"<li>{e(i)}</li>" for i in t['incl'])}</ul><p>{e(t['excl'])}</p></div><p class="note">{e(t['spec_note'])}</p></div></section>
 <section class="alt"><div class="wrap"><h2>{e(t['why_h'])}</h2><div class="why" style="margin-top:28px">{why}</div></div></section>
 <section id="gallery"><div class="wrap"><h2>{e(t['gal_h'])}</h2><p class="lead">{e(t['gal_note'])}</p><div class="gal">{gal}</div></div></section>
 <section id="faq" class="alt faq"><div class="wrap" style="max-width:860px"><h2>{e(t['faq_h'])}</h2><div style="margin-top:24px">{faq}</div></div></section>
