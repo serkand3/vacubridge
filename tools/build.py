@@ -3,7 +3,7 @@ import os, json, html
 
 SITE = "https://vacubridge.com"
 EMAIL = "info@vacubridge.com"
-PRICE = {"mete": "12900", "umay": "16900", "kayra": "22900", "kayra2": "25900"}
+PRICE = {"mete": "12900", "umay": "16900", "kayra": "22900", "kayra2": "27900"}
 MODELS = (("mete", "3015"), ("umay", "4020"), ("kayra", "6020"), ("kayra2", "6025"))
 OUT = "site"
 
@@ -45,7 +45,7 @@ T = {
               "price": "$22,900", "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "571 kg", "6 mm stainless, full-size sheet", "8 × Ø200 mm", "Pneumatic, 4 × Ø100 × 700 mm cylinders (1,531 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 7.3 × 6.1 × 3.9 m"]},
     "kayra2": {"name": "VacuBridge Kayra II 6025", "tag": "For 6 × 2.5 m laser beds",
               "p": "The wide long-format model for 6 × 2.5 m lasers, with six Ø100 lift cylinders for full-size 6 mm sheets. Also handles 6 × 2 m and smaller sheets.",
-              "price": "$25,900", "spec": ["6025 (6000 × 2500 mm)", "6000 × 2500 mm", "714 kg", "6 mm stainless, full-size sheet", "8 × Ø200 mm", "Pneumatic, 6 × Ø100 × 700 mm cylinders (2,297 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 7.3 × 7.1 × 3.9 m"]},
+              "price": "$27,900", "spec": ["6025 (6000 × 2500 mm)", "6000 × 2500 mm", "714 kg", "6 mm stainless, full-size sheet", "8 × Ø200 mm", "Pneumatic, 6 × Ø100 × 700 mm cylinders (2,297 kg at 6 bar)", "Hand pendant", "≈ 1.4 kVA, 400 V 3-phase or 230 V", "≈ 7.3 × 7.1 × 3.9 m"]},
   },
   "custom": {"name": "VacuBridge Custom", "tag": "Built to your laser and hall",
              "p": "Another bed size, a heavier load or a tight hall? We design the gantry around your laser and your sheets.",
@@ -75,7 +75,7 @@ T = {
           ("Is the shuttle table included?", "No. The shuttle table belongs to your laser machine. In our illustrations it is drawn as a blue wireframe for reference only."),
           ("Which sheet sizes can it handle?", "Mete 3015 handles sheets up to 3000 × 1500 mm, Umay 4020 up to 4000 × 2000 mm Kayra 6020 up to 6000 × 2000 mm and Kayra II 6025 up to 6000 × 2500 mm. Each also handles smaller standard sheets."),
           ("Can you build a custom size?", "Yes. Other bed sizes, heights and capacities are available on request. Tell us what you need in the quote form."),
-          ("How much does it cost?", "List prices start at $12,900 for Mete 3015, $16,900 for Umay 4020 $22,900 for Kayra 6020 and $25,900 for Kayra II 6025, excluding VAT, ex-works. Custom designs are priced on request."),
+          ("How much does it cost?", "List prices start at $12,900 for Mete 3015, $16,900 for Umay 4020 $22,900 for Kayra 6020 and $27,900 for Kayra II 6025, excluding VAT, ex-works. Custom designs are priced on request."),
           ("What is included in the price?", "The steel portal frame and stack table, the pneumatic lift, the vacuum system with cups, gauge and alarm, the control box with hand pendant, and a factory test. VAT, shipping, installation and your compressed-air supply are not included."),
           ("How do I get a final price and delivery time?", "Use the quote form below. Your written quote confirms the final price, delivery time, shipping and installation for your site.")],
   "contact_h": "Request a quote",
@@ -117,7 +117,7 @@ T = {
               "price": "22.900 USD", "spec": ["6020 (6000 × 2000 mm)", "6000 × 2000 mm", "571 kg", "6 mm paslanmaz, tam boy sac", "8 × Ø200 mm", "Pnömatik, 4 × Ø100 × 700 mm silindir (6 bar'da 1.531 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 7,3 × 6,1 × 3,9 m"]},
     "kayra2": {"name": "VacuBridge Kayra II 6025", "tag": "6 × 2,5 m lazer tablaları için",
               "p": "6 × 2,5 m lazerler için geniş uzun format model; tam boy 6 mm saclar için altı adet Ø100 kaldırma silindiri. 6 × 2 m ve daha küçük sacları da taşır.",
-              "price": "25.900 USD", "spec": ["6025 (6000 × 2500 mm)", "6000 × 2500 mm", "714 kg", "6 mm paslanmaz, tam boy sac", "8 × Ø200 mm", "Pnömatik, 6 × Ø100 × 700 mm silindir (6 bar'da 2.297 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 7,3 × 7,1 × 3,9 m"]},
+              "price": "27.900 USD", "spec": ["6025 (6000 × 2500 mm)", "6000 × 2500 mm", "714 kg", "6 mm paslanmaz, tam boy sac", "8 × Ø200 mm", "Pnömatik, 6 × Ø100 × 700 mm silindir (6 bar'da 2.297 kg)", "El kumandası", "≈ 1,4 kVA, 400 V 3 faz veya 230 V", "≈ 7,3 × 7,1 × 3,9 m"]},
   },
   "custom": {"name": "VacuBridge Özel Tasarım", "tag": "Lazerinize ve holünüze göre",
              "p": "Farklı bir tabla ölçüsü, daha ağır yük veya dar bir hol mü? Portalı lazerinize ve saclarınıza göre tasarlıyoruz.",
@@ -147,7 +147,7 @@ T = {
           ("Mekik tablası dahil mi?", "Hayır. Mekik tablası lazer makinenize aittir. Görsellerimizde yalnızca referans için mavi tel kafes olarak çizilmiştir."),
           ("Hangi sac ölçülerini taşır?", "Mete 3015, 3000 × 1500 mm'ye kadar; Umay 4020, 4000 × 2000 mm'ye kadar; Kayra 6020, 6000 × 2000 mm'ye kadar; Kayra II 6025, 6000 × 2500 mm'ye kadar sacları taşır. Her model daha küçük standart sacları da taşır."),
           ("Özel ölçüde yapabilir misiniz?", "Evet. Diğer tabla ölçüleri, yükseklikler ve kapasiteler talep üzerine yapılır. İhtiyacınızı teklif formunda belirtin."),
-          ("Fiyatı ne kadar?", "Liste fiyatları Mete 3015 için 12.900 USD, Umay 4020 için 16.900 USD Kayra 6020 için 22.900 USD ve Kayra II 6025 için 25.900 USD'den başlar; KDV hariç, fabrika teslimdir. Özel tasarımlar teklif üzerine fiyatlandırılır."),
+          ("Fiyatı ne kadar?", "Liste fiyatları Mete 3015 için 12.900 USD, Umay 4020 için 16.900 USD Kayra 6020 için 22.900 USD ve Kayra II 6025 için 27.900 USD'den başlar; KDV hariç, fabrika teslimdir. Özel tasarımlar teklif üzerine fiyatlandırılır."),
           ("Fiyata neler dahil?", "Çelik portal şase ve istif tablası, pnömatik kaldırma, vantuz, gösterge ve alarmlı vakum sistemi, el kumandalı kumanda panosu ve fabrika testi. KDV, nakliye, kurulum ve basınçlı hava beslemeniz dahil değildir."),
           ("Kesin fiyatı ve teslim süresini nasıl öğrenirim?", "Aşağıdaki teklif formunu kullanın. Yazılı teklifiniz tesisinize göre kesin fiyatı, teslim süresini, nakliye ve kurulumu teyit eder.")],
   "contact_h": "Teklif isteyin",
