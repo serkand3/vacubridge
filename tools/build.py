@@ -302,10 +302,13 @@ open(f"{OUT}/logo.svg", "w").write(_l)
 shutil.copy(f"{L}/VacuBridge-app-icon.svg", f"{OUT}/favicon.svg")
 subprocess.run(["rsvg-convert", "-w", "180", f"{L}/VacuBridge-app-icon.svg", "-o", f"{OUT}/apple-touch-icon.png"], check=True)
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+import datetime; TODAY = datetime.date.today().isoformat()
 open(f"{OUT}/sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>{SITE}/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
-<url><loc>{SITE}/tr/</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
+<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
+<url><loc>{SITE}/tr/</loc><lastmod>{TODAY}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}/"/><xhtml:link rel="alternate" hreflang="tr" href="{SITE}/tr/"/></url>
 </urlset>
 ''')
+INDEXNOW_KEY = "102ecbf4ca5f3cf3a719f107af0fcccc"
+open(f"{OUT}/{INDEXNOW_KEY}.txt", "w").write(INDEXNOW_KEY)
 print("built")
