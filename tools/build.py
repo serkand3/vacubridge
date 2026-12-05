@@ -3,6 +3,7 @@ import os, json, html
 
 SITE = "https://vacubridge.com"
 EMAIL = "contact@vacubridge.com"
+EM_U, EM_D = EMAIL.split("@")
 PRICE = {"mete": "12900", "umay": "16900", "kayra": "22900", "kayra2": "27900"}
 MODELS = (("mete", "3015"), ("umay", "4020"), ("kayra", "6020"), ("kayra2", "6025"))
 OUT = "site"
@@ -222,10 +223,11 @@ document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',(
 lb.addEventListener('click',e=>{if(e.target!==lbi)lb.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 document.querySelectorAll('[data-model]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('f-bed');if(s)s.value=a.dataset.model}));
+document.querySelectorAll('a.em').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m});
 const f=document.getElementById('qf');
 f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),L=JSON.parse(f.dataset.labels);
 let body='';for(const [k,v] of d.entries()){if(v)body+=L[k]+': '+v+'\n'}
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent(f.dataset.subject+' - '+(d.get('company')||d.get('name')))+'&body='+encodeURIComponent(body)});
+location.href='mailto:'+f.dataset.u+'@'+f.dataset.d+'?subject='+encodeURIComponent(f.dataset.subject+' - '+(d.get('company')||d.get('name')))+'&body='+encodeURIComponent(body)});
 """
 
 def e(s): return html.escape(s, quote=True)
@@ -274,7 +276,7 @@ def page(L):
     fl = t["f"]
     labels = {"name": fl["name"], "company": fl["company"], "email": fl["email"], "phone": fl["phone"], "laser": fl["laser"], "bed": fl["bed"], "message": fl["msg"]}
     jsonld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "name": "VacuBridge", "url": SITE + "/", "email": EMAIL},
+        {"@type": "Organization", "name": "VacuBridge", "url": SITE + "/"},
         *[{"@type": "Product", "name": t["models"][k]["name"], "brand": {"@type": "Brand", "name": "VacuBridge"},
            "description": t["models"][k]["p"], "image": f"{SITE}/img/vacubridge-{k}-photo.webp", "category": "Sheet metal loading equipment",
            "offers": {"@type": "Offer", "url": f"{SITE}{p}#{k}", "priceCurrency": "USD", "price": PRICE[k],
@@ -316,7 +318,7 @@ def page(L):
 <section id="gallery"><div class="wrap"><h2>{e(t['gal_h'])}</h2><p class="lead">{e(t['gal_note'])}</p><div class="gal">{gal}</div></div></section>
 <section id="faq" class="alt faq"><div class="wrap" style="max-width:860px"><h2>{e(t['faq_h'])}</h2><div style="margin-top:24px">{faq}</div></div></section>
 <section id="contact" class="contact"><div class="wrap"><h2>{e(t['contact_h'])}</h2><p class="lead">{e(t['contact_p'])}</p>
-<form id="qf" data-to="{EMAIL}" data-subject="{e(t['subject'])}" data-labels='{e(json.dumps(labels, ensure_ascii=False))}'>
+<form id="qf" data-u="{EM_U}" data-d="{EM_D}" data-subject="{e(t['subject'])}" data-labels='{e(json.dumps(labels, ensure_ascii=False))}'>
 <label>{e(fl['name'])}<input name="name" required autocomplete="name"></label>
 <label>{e(fl['company'])}<input name="company" autocomplete="organization"></label>
 <label>{e(fl['email'])}<input name="email" type="email" required autocomplete="email"></label>
@@ -325,7 +327,7 @@ def page(L):
 <label>{e(fl['bed'])}<select name="bed" id="f-bed"><option value="3015">3015 (3000 × 1500 mm) – Mete</option><option value="4020">4020 (4000 × 2000 mm) – Umay</option><option value="6020">6020 (6000 × 2000 mm) – Kayra</option><option value="6025">6025 (6000 × 2500 mm) – Kayra II</option><option value="{e(fl['custom'])}">{e(fl['custom'])}</option><option value="{e(fl['other'])}">{e(fl['other'])}</option></select></label>
 <label class="full">{e(fl['msg'])}<textarea name="message"></textarea></label>
 <div class="full"><button class="btn" type="submit">{e(fl['send'])}</button>
-<p class="fnote">{e(t['f_note'])} <a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<p class="fnote">{e(t['f_note'])} <a class="em" href="#contact" data-u="{EM_U}" data-d="{EM_D}">{EM_U} [at] {EM_D}</a></p></div>
 </form></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 VacuBridge</span><span>{e(t['footer'])}</span><a href="{t['other']}" hreflang="{other['lang']}">{'Türkçe' if L=='en' else 'English'}</a></div></footer>
