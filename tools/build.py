@@ -2,7 +2,7 @@
 import os, json, html
 
 SITE = "https://vacubridge.com"
-EMAIL = "info@vacubridge.com"
+EMAIL = "contact@vacubridge.com"
 PRICE = {"mete": "12900", "umay": "16900", "kayra": "22900", "kayra2": "27900"}
 MODELS = (("mete", "3015"), ("umay", "4020"), ("kayra", "6020"), ("kayra2", "6025"))
 OUT = "site"
