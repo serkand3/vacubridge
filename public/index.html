@@ -27,7 +27,7 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decor
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:64px}
 .kicker{display:inline-block;color:var(--yellow);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
 h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 18px}.hero p{color:#d6dcea;font-size:1.1rem;margin:0 0 26px}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}.hero-vid{display:block;width:100%;height:auto;aspect-ratio:752/560;object-fit:cover}
 .stats{background:var(--navy2);color:#fff}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .stats div{text-align:center}.stats strong{display:block;color:var(--yellow);font-size:1.35rem}.stats span{color:#b9c2d6;font-size:.9rem}
 section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;color:var(--navy2)}.lead{color:var(--muted);max-width:720px;margin:0 0 36px;font-size:1.05rem}
@@ -75,7 +75,7 @@ footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .
 <section class="hero" style="padding:0"><div class="wrap">
 <div><span class="kicker">Vacuum gantry sheet loaders</span><h1>Load heavy sheets onto your laser in one move, with one operator</h1><p>VacuBridge is a vacuum gantry that spans your fiber laser&#x27;s shuttle table and a stack table beside it. It picks the top sheet with vacuum cups, carries it across and lowers it onto the shuttle table: no crane hooks, no forklift juggling, no lifting by hand.</p>
 <div class="ctas"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="#models">See the models</a></div></div>
-<div class="hero-img"><img src="img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="VacuBridge Umay 4020 – in the workshop" fetchpriority="high"></div>
+<div class="hero-img"><video class="hero-vid" autoplay muted loop playsinline preload="auto" width="752" height="560" poster="img/vacubridge-umay-hero-poster.webp" aria-label="VacuBridge Umay 4020 – animation: picking a stainless sheet from the stack and loading it onto the laser shuttle table"><source src="img/vacubridge-umay-hero.mp4" type="video/mp4"><img src="img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="VacuBridge Umay 4020 – in the workshop"></video></div>
 </div></section>
 <div class="stats"><div class="wrap"><div><strong>3015 to 6025</strong><span>laser bed sizes</span></div><div><strong>from $12,900</strong><span>list price, excl. VAT</span></div><div><strong>up to 6 mm</strong><span>full-size stainless sheet</span></div><div><strong>1 operator</strong><span>to load a sheet</span></div></div></div>
 <section id="how" class="alt"><div class="wrap"><h2>How it works</h2><div class="steps" style="margin-top:28px"><div class="step"><h3>Place the stack</h3><p>Put the sheet stack on the stack table beside the laser bed with a forklift or crane.</p></div><div class="step"><h3>Pick</h3><p>The vacuum cups come down onto the top sheet and grip it. A gauge and alarm show the vacuum level.</p></div><div class="step"><h3>Lift and carry</h3><p>Pneumatic cylinders lift the sheet clear of the stack and the bridge travels across to the shuttle table.</p></div><div class="step"><h3>Lower and cut</h3><p>The sheet is lowered onto the table and released. The table goes into the laser and cutting starts.</p></div></div></div></section>
@@ -109,6 +109,10 @@ footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .
 <footer><div class="wrap"><span>© 2026 VacuBridge</span><span>Product visualisations; laser machine and shuttle table not included. Specifications are preliminary and may change.</span><a href="tr/" hreflang="tr">Türkçe</a></div></footer>
 <div class="lb" role="dialog" aria-modal="true"><button type="button">Close</button><img alt=""></div>
 <script>
+(function(){var v=document.querySelector('.hero-vid');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+else{var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}})();
+
 document.querySelector('.menu-t').addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
 const lb=document.querySelector('.lb'),lbi=lb.querySelector('img');

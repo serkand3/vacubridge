@@ -27,7 +27,7 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decor
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:64px}
 .kicker{display:inline-block;color:var(--yellow);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
 h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 18px}.hero p{color:#d6dcea;font-size:1.1rem;margin:0 0 26px}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}.hero-vid{display:block;width:100%;height:auto;aspect-ratio:752/560;object-fit:cover}
 .stats{background:var(--navy2);color:#fff}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .stats div{text-align:center}.stats strong{display:block;color:var(--yellow);font-size:1.35rem}.stats span{color:#b9c2d6;font-size:.9rem}
 section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;color:var(--navy2)}.lead{color:var(--muted);max-width:720px;margin:0 0 36px;font-size:1.05rem}
@@ -75,7 +75,7 @@ footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .
 <section class="hero" style="padding:0"><div class="wrap">
 <div><span class="kicker">Vakumlu portal sac yükleyiciler</span><h1>Ağır sacları lazerinize tek hareketle, tek operatörle yükleyin</h1><p>VacuBridge, fiber lazerinizin mekik tablasını ve yanındaki istif tablasını kapsayan vakumlu bir portaldır. En üstteki sacı vakum vantuzlarıyla alır, karşıya taşır ve mekik tablasına indirir: vinç kancası yok, forkliftle uğraş yok, elle kaldırma yok.</p>
 <div class="ctas"><a class="btn" href="#contact">Teklif isteyin</a><a class="btn ghost" href="#models">Modelleri inceleyin</a></div></div>
-<div class="hero-img"><img src="../img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="VacuBridge Umay 4020 – atölyede" fetchpriority="high"></div>
+<div class="hero-img"><video class="hero-vid" autoplay muted loop playsinline preload="auto" width="752" height="560" poster="../img/vacubridge-umay-hero-poster.webp" aria-label="VacuBridge Umay 4020 – animasyon: istiften paslanmaz sac alıp lazer mekik tablasına yükleme"><source src="../img/vacubridge-umay-hero.mp4" type="video/mp4"><img src="../img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="VacuBridge Umay 4020 – atölyede"></video></div>
 </div></section>
 <div class="stats"><div class="wrap"><div><strong>3015 – 6025</strong><span>lazer tabla ölçüleri</span></div><div><strong>12.900 USD&#x27;den</strong><span>liste fiyatı, KDV hariç</span></div><div><strong>6 mm&#x27;ye kadar</strong><span>tam boy paslanmaz sac</span></div><div><strong>1 operatör</strong><span>ile sac yükleme</span></div></div></div>
 <section id="how" class="alt"><div class="wrap"><h2>Nasıl çalışır</h2><div class="steps" style="margin-top:28px"><div class="step"><h3>Yığını yerleştirin</h3><p>Sac yığınını forklift veya vinçle lazer tablasının yanındaki istif tablasına koyun.</p></div><div class="step"><h3>Alın</h3><p>Vakum vantuzları en üstteki sacın üzerine iner ve sacı tutar. Vakum seviyesi gösterge ve alarmla izlenir.</p></div><div class="step"><h3>Kaldırın ve taşıyın</h3><p>Pnömatik silindirler sacı yığından kaldırır, köprü mekik tablasının üzerine ilerler.</p></div><div class="step"><h3>İndirin ve kesin</h3><p>Sac tablaya indirilir ve bırakılır. Tabla lazerin içine girer ve kesim başlar.</p></div></div></div></section>
@@ -109,6 +109,10 @@ footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .
 <footer><div class="wrap"><span>© 2026 VacuBridge</span><span>Ürün görselleridir; lazer makinesi ve mekik tablası dahil değildir. Teknik özellikler ön bilgidir ve değişebilir.</span><a href="../" hreflang="en">English</a></div></footer>
 <div class="lb" role="dialog" aria-modal="true"><button type="button">Kapat</button><img alt=""></div>
 <script>
+(function(){var v=document.querySelector('.hero-vid');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+else{var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}})();
+
 document.querySelector('.menu-t').addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
 const lb=document.querySelector('.lb'),lbi=lb.querySelector('img');

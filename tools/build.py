@@ -22,6 +22,7 @@ T = {
   "nav": ["Models", "How it works", "Gallery", "FAQ", "Contact"],
   "cta": "Request a quote",
   "hero_kicker": "Vacuum gantry sheet loaders",
+  "hero_vid": "animation: picking a stainless sheet from the stack and loading it onto the laser shuttle table",
   "h1": "Load heavy sheets onto your laser in one move, with one operator",
   "hero_p": "VacuBridge is a vacuum gantry that spans your fiber laser's shuttle table and a stack table beside it. It picks the top sheet with vacuum cups, carries it across and lowers it onto the shuttle table: no crane hooks, no forklift juggling, no lifting by hand.",
   "see_models": "See the models",
@@ -94,6 +95,7 @@ T = {
   "nav": ["Modeller", "Nasıl çalışır", "Galeri", "SSS", "İletişim"],
   "cta": "Teklif isteyin",
   "hero_kicker": "Vakumlu portal sac yükleyiciler",
+  "hero_vid": "animasyon: istiften paslanmaz sac alıp lazer mekik tablasına yükleme",
   "h1": "Ağır sacları lazerinize tek hareketle, tek operatörle yükleyin",
   "hero_p": "VacuBridge, fiber lazerinizin mekik tablasını ve yanındaki istif tablasını kapsayan vakumlu bir portaldır. En üstteki sacı vakum vantuzlarıyla alır, karşıya taşır ve mekik tablasına indirir: vinç kancası yok, forkliftle uğraş yok, elle kaldırma yok.",
   "see_models": "Modelleri inceleyin",
@@ -179,7 +181,7 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decor
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:64px;padding-bottom:64px}
 .kicker{display:inline-block;color:var(--yellow);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
 h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 18px}.hero p{color:#d6dcea;font-size:1.1rem;margin:0 0 26px}.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.hero-img{background:#eef1f4;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}.hero-vid{display:block;width:100%;height:auto;aspect-ratio:752/560;object-fit:cover}
 .stats{background:var(--navy2);color:#fff}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .stats div{text-align:center}.stats strong{display:block;color:var(--yellow);font-size:1.35rem}.stats span{color:#b9c2d6;font-size:.9rem}
 section{padding:76px 0}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px;color:var(--navy2)}.lead{color:var(--muted);max-width:720px;margin:0 0 36px;font-size:1.05rem}
@@ -216,6 +218,10 @@ footer{background:#0e1730;color:#9aa5bd;font-size:.85rem;padding:28px 0}footer .
 """
 
 JS = r"""
+(function(){var v=document.querySelector('.hero-vid');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+else{var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}})();
+
 document.querySelector('.menu-t').addEventListener('click',()=>document.querySelector('nav').classList.toggle('open'));
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
 const lb=document.querySelector('.lb'),lbi=lb.querySelector('img');
@@ -309,7 +315,7 @@ def page(L):
 <section class="hero" style="padding:0"><div class="wrap">
 <div><span class="kicker">{e(t['hero_kicker'])}</span><h1>{e(t['h1'])}</h1><p>{e(t['hero_p'])}</p>
 <div class="ctas"><a class="btn" href="#contact">{e(t['cta'])}</a><a class="btn ghost" href="#models">{e(t['see_models'])}</a></div></div>
-<div class="hero-img"><img src="{pre}img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="{e(t['models']['umay']['name'])} – {e(t['views']['photo'])}" fetchpriority="high"></div>
+<div class="hero-img"><video class="hero-vid" autoplay muted loop playsinline preload="auto" width="752" height="560" poster="{pre}img/vacubridge-umay-hero-poster.webp" aria-label="{e(t['models']['umay']['name'])} – {e(t['hero_vid'])}"><source src="{pre}img/vacubridge-umay-hero.mp4" type="video/mp4"><img src="{pre}img/vacubridge-umay-photo.webp" width="1600" height="1062" alt="{e(t['models']['umay']['name'])} – {e(t['views']['photo'])}"></video></div>
 </div></section>
 <div class="stats"><div class="wrap">{stats}</div></div>
 <section id="how" class="alt"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="steps" style="margin-top:28px">{steps}</div></div></section>
